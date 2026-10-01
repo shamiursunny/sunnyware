@@ -1,0 +1,15 @@
+sunnyware/
+├── src/sunnyware/
+│   ├── __init__.py          # version + author metadata
+│   ├── config.py            # config loader (simple)
+│   ├── logging_config.py    # stderr fallback
+│   └── main.py              # FastAPI with lifespan
+├── config/
+│   └── sunnyware.yaml       # defaults
+├── requirements.txt
+├── Dockerfile
+├── README.md                # HF Space metadata
+├── .gitignore
+├── .env.example
+└── scripts/
+    └── smoke_test.sh        # positive + E2E test

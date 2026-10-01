@@ -1,0 +1,16 @@
+sunnyware/
+├── src/
+│   └── sunnyware/
+│       ├── __init__.py
+│       ├── config.py
+│       ├── logging_config.py
+│       └── main.py
+├── config/
+│   └── sunnyware.yaml
+├── scripts/
+│   └── smoke_test.sh
+├── .env.example
+├── .gitignore
+├── Dockerfile
+├── README.md
+└── requirements.txt
