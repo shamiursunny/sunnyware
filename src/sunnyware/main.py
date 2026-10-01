@@ -2,8 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """FastAPI entry point — Part 1: minimal server skeleton.
 
-CRITICAL: lifespan=lifespan MUST be passed to FastAPI(...).
+CRITICAL: lifespan=lifespan MUST be passed to Server(...).
 Without it, the startup logic never runs and /api/agent/run returns 503.
+
+Uses gradio.Server (FastAPI subclass) so we can deploy on HF free tier
+under the Gradio SDK, while keeping full FastAPI custom routes.
 """
 
 import os
@@ -11,7 +14,8 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from gradio import Server                       # ← FastAPI-compatible subclass
+from fastapi import Request
 from fastapi.responses import JSONResponse
 import uvicorn
 
@@ -44,8 +48,8 @@ state = {
 
 # ── Lifespan (startup + shutdown) ───────────────────────────────────────────
 @asynccontextmanager
-async def lifespan(app: FastAPI):
-    """Runs on startup and shutdown. Must be passed to FastAPI(lifespan=...)."""
+async def lifespan(app):
+    """Runs on startup and shutdown. Must be passed to Server(lifespan=...)."""
     # ── Startup ──
     log.info("sunnyware starting up", version=PROJECT_VERSION)
     state["started_at"] = time.time()
@@ -54,7 +58,6 @@ async def lifespan(app: FastAPI):
     state["config"] = cfg
     log.info("Config loaded", agent_path=cfg.generic_agent_path)
 
-    # Ensure workspace dirs exist
     data_dir = Path("/data" if os.path.exists("/data") else "./data")
     (data_dir / "workspace").mkdir(parents=True, exist_ok=True)
     (data_dir / "logs").mkdir(parents=True, exist_ok=True)
@@ -69,13 +72,11 @@ async def lifespan(app: FastAPI):
     log.info("sunnyware shutting down")
 
 
-# ── FastAPI app ─────────────────────────────────────────────────────────────
+# ── Server (gradio.Server = FastAPI subclass) ───────────────────────────────
 # ⚠️ CRITICAL: lifespan=lifespan MUST be present.
-app = FastAPI(
+app = Server(
     title="sunnyware",
     version=PROJECT_VERSION,
-    contact={"name": AUTHOR_NAME, "url": AUTHOR_WEBSITE, "email": AUTHOR_EMAIL},
-    license_info={"name": LICENSE_ID},
     lifespan=lifespan,   # ← do NOT remove this line
 )
 

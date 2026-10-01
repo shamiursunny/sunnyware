@@ -3,7 +3,7 @@ title: Sunnyware
 emoji: ☀️
 colorFrom: yellow
 colorTo: orange
-sdk: docker
+sdk: gradio
 app_port: 7860
 pinned: false
 license: agpl-3.0
