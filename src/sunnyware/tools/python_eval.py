@@ -32,7 +32,7 @@ def _worker_proc(code, q):
         try:
             import resource
             import os as _os_rl
-            _mem_mb = int(_os_rl.getenv("SUNNYWARE_PY_MEM_MB", "512"))
+            _mem_mb = int(_os_rl.getenv("SUNNYWARE_PY_MEM_MB", "4096"))
             _cpu_s = int(_os_rl.getenv("SUNNYWARE_PY_CPU_SEC", "60"))
             resource.setrlimit(
                 resource.RLIMIT_AS,
