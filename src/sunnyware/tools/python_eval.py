@@ -32,13 +32,15 @@ def _worker_proc(code, q):
         try:
             import resource
             import os as _os_rl
-            _mem_mb = int(_os_rl.getenv("SUNNYWARE_PY_MEM_MB", "4096"))
-            _cpu_s = int(_os_rl.getenv("SUNNYWARE_PY_CPU_SEC", "60"))
-            resource.setrlimit(
-                resource.RLIMIT_AS,
-                (_mem_mb * 1024 * 1024, (_mem_mb + 512) * 1024 * 1024),
-            )
-            resource.setrlimit(resource.RLIMIT_CPU, (_cpu_s, _cpu_s + 10))
+            _mem_mb = int(_os_rl.getenv("SUNNYWARE_PY_MEM_MB", "0"))
+            _cpu_s = int(_os_rl.getenv("SUNNYWARE_PY_CPU_SEC", "0"))
+            if _mem_mb > 0:
+                resource.setrlimit(
+                    resource.RLIMIT_AS,
+                    (_mem_mb * 1024 * 1024, (_mem_mb + 512) * 1024 * 1024),
+                )
+            if _cpu_s > 0:
+                resource.setrlimit(resource.RLIMIT_CPU, (_cpu_s, _cpu_s + 10))
         except Exception:
             pass  # non-Linux or restricted container — graceful degrade
         g = _sandbox.build_globals()
@@ -126,7 +128,10 @@ class PythonEvalTool:
             try:
                 return q.get_nowait()
             except Exception:
-                return {"error": "process failed without output"}
+                ec = p.exitcode
+                if ec == -9:
+                    return {"error": f"process killed by SIGKILL (exitcode=-9, likely OOM). Set SUNNYWARE_PY_MEM_MB=0 to disable, or increase it."}
+                return {"error": f"process exited with code {ec} without producing output"}
 
         result = await asyncio.to_thread(_execute_in_subprocess)
 
