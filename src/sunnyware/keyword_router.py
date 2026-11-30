@@ -737,7 +737,7 @@ def keyword_route(prompt: str) -> Optional[dict]:
         n = _algo_num.group(1)
         algo = _algo_match.group(1)
         if algo == "fibonacci":
-            code = f"a,b=0,1\nr=[]\nfor _ in range({n}): r.append(a); a,b=b,a+b\nprint(r)"
+            code = f"a,b=0,1\nr=[]\nfor _ in range({n}): r.append(a); a,b=b,a+b\nresult = r"
         elif algo == "factorial":
             code = f"import math; print(math.factorial({n}))"
         else:

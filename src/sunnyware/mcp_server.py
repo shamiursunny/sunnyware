@@ -20,9 +20,13 @@ def _json_schema_from_params(params: dict) -> dict:
     props = {}
     required = []
     for name, meta in (params or {}).items():
+        if not isinstance(meta, dict):
+            # Tolerate simple string schemas like {"q": "search query"}
+            props[name] = {"type": "string", "description": str(meta)}
+            continue
         props[name] = {
-            "type": meta.get("type", "string") if isinstance(meta, dict) else "string",
-            "description": meta.get("description", "") if isinstance(meta, dict) else "",
+            "type": meta.get("type", "string"),
+            "description": meta.get("description", ""),
         }
         if meta.get("required"):
             required.append(name)
