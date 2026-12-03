@@ -86,7 +86,9 @@
 ======================================================================
   changes:
      M src/sunnyware/__init__.py
-  [PASS] 1 change(s), no secrets or junk detected
+     M static/chat.html
+    ?? scripts/auto_fix_menu_scroll.py
+  [PASS] 3 change(s), no secrets or junk detected
 
 ======================================================================
  5. Live HF Space health (soft check)

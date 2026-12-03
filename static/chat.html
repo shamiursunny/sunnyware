@@ -1334,6 +1334,27 @@ html[data-theme="light"] .code-head {
   border-bottom: 1px solid #e2e5ec !important;
   color: #6b7280 !important;
 }
+
+/* --- AUTO-INJECTED UI FIX: Scrollable Model Menu --- */
+#modelMenu {
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+#modelMenu::-webkit-scrollbar {
+    width: 6px;
+}
+#modelMenu::-webkit-scrollbar-track {
+    background: transparent;
+}
+#modelMenu::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 10px;
+}
+#modelMenu::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+/* --- END AUTO-INJECTED UI FIX --- */
+
 </style>
 
 
