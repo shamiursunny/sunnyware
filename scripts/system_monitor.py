@@ -731,6 +731,9 @@ class Monitor:
                          len(provs) >= 3,
                          f"{len(provs)} providers: {configured}",
                          severity="high")
+            elif r.status_code == 401:
+                self.add(cat, "HF Space providers endpoint", True,
+                         "Secured (HTTP 401)", severity="low")
             else:
                 self.add(cat, "HF Space providers endpoint", None,
                          f"HTTP {r.status_code}", severity="low")

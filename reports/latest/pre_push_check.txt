@@ -85,9 +85,9 @@
  4. Git working-tree check
 ======================================================================
   changes:
+     M scripts/system_monitor.py
      M src/sunnyware/__init__.py
-     M static/chat.html
-    ?? scripts/auto_fix_menu_scroll.py
+    ?? scripts/auto_fix_score.py
   [PASS] 3 change(s), no secrets or junk detected
 
 ======================================================================
