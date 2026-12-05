@@ -28,6 +28,24 @@ import sys
 import time
 from pathlib import Path
 
+def run_ots_stamp():
+    """Run the OpenTimestamps stamping script."""
+    import subprocess, sys, os
+    try:
+        # Check if ots is installed
+        import shutil
+        if not shutil.which("ots"):
+            print("⚠️ OpenTimestamps client (ots) not installed. Skipping.")
+            return False
+            
+        subprocess.run([sys.executable, "scripts/ots_stamp.py"], check=True)
+        print("✅ OpenTimestamps blockchain proof generated.")
+        return True
+    except subprocess.CalledProcessError as e:
+        print(f"⚠️ OpenTimestamps stamping failed: {e}")
+        return False
+
+
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -177,6 +195,13 @@ def main():
     run("git add", ["git", "add", "-A"])
     ok_commit, dur = run("git commit", ["git", "commit", "-m", msg])
     ok_tag, _ = run("git tag", ["git", "tag", "-a", "v" + version, "-m", "Release v" + version])
+
+    # --- OpenTimestamps Blockchain Integration ---
+    print("\n======================================================================")
+    print("  > OpenTimestamps Blockchain Stamping")
+    print("======================================================================")
+    run_ots_stamp()
+
     results.append(("commit_and_tag", "PASS" if (ok_commit and ok_tag) else "FAIL", dur, "v" + version))
     if not (ok_commit and ok_tag):
         print_summary(results, version, time.time() - t0)
