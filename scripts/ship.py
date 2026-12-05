@@ -235,6 +235,9 @@ def main():
     stamp_result = subprocess.run([sys.executable, "scripts/ots_stamp.py"], capture_output=True, text=True)
     print(stamp_result.stdout)
     
+    if stamp_result.returncode != 0:
+        print("❌ OTS Error Details:")
+        print(stamp_result.stderr)
     if stamp_result.returncode == 0 and "SHA256_HASH=" in stamp_result.stdout:
         hex_hash = [line for line in stamp_result.stdout.splitlines() if line.startswith("SHA256_HASH=")][0].split("=")[1]
         
