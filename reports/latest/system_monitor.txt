@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-05T14:13:32
-Elapsed: 13.28s
+Started: 2026-12-05T23:10:46
+Elapsed: 81.29s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  956 lines (min 10)
+  [PASS] README.md has reasonable size  --  959 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -32,7 +32,7 @@ Elapsed: 13.28s
 ------------------------------------------------------------------------
   [PASS] Git working tree clean  --  clean
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  2a6e5f3 feat(evals): add manual trigger button to status page
+  [PASS] Latest commit  --  e2f6054 feat: add native Web Speech API voice input to chat
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -111,7 +111,7 @@ Elapsed: 13.28s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  162 files, 0 errors
+  [PASS] Python syntax: scripts  --  163 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -166,8 +166,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-05T08:13:30.282239Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-05T08:13:30.282239Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-05T08:13:30.282239Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-05T08:13:30.297864Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-05T08:13:30.297864Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-05T17:10:32.339213Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-05T17:10:32.339213Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-05T17:10:32.356354Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-05T17:10:38.016394Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-05T17:10:38.016394Z"}
