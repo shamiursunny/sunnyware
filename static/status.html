@@ -420,6 +420,18 @@ function renderGolden(d){
 }
 function renderEvals(d){
   var c = el("div");
+  var btn = el("button", "btn small", "Run Evals Now");
+  btn.style.marginBottom = "10px";
+  btn.onclick = async function() {
+    btn.textContent = "Running...";
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/evals/run-now', {method: 'POST'});
+      if (res.ok) { setTimeout(() => location.reload(), 1500); }
+      else { btn.textContent = "Failed"; btn.disabled = false; }
+    } catch(e) { btn.textContent = "Error"; btn.disabled = false; }
+  };
+  c.appendChild(btn);
   var runs = (d && (d.runs || d.recent)) || [];
   if (!runs.length){ c.appendChild(badge("dim", "NO RUNS")); return c; }
   c.appendChild(el("div", "muted", "last " + Math.min(runs.length, 5)

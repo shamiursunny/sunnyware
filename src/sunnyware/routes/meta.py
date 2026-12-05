@@ -2935,3 +2935,13 @@ async def root_redirect_for_paddle(request: Request):
         return RedirectResponse(url=f"/admin?{qs}" if qs else "/admin?checkout=success", status_code=302)
     # Otherwise serve the normal UI entry point
     return RedirectResponse(url="/ui", status_code=302)
+
+@router.post("/api/evals/run-now")
+async def evals_run_now():
+    """Manually trigger the eval suite to update history."""
+    try:
+        from ..jobs import evals as _job
+        res = await _job.run()
+        return {"status": "ok", "result": res}
+    except Exception as e:
+        return JSONResponse({"error": f"{type(e).__name__}: {e}"}, status_code=500)
