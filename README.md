@@ -993,3 +993,8 @@ MCP (Claude Desktop): see docs/mcp.md
 ## License
 
 AGPL-3.0-only (c) 2026 Shamiur Rashid Sunny -- https://shamiur.com
+### ⛓️ Verifiable Blockchain Integrity
+This deployment is cryptographically anchored to the Bitcoin blockchain using OpenTimestamps.
+*   **Latest Proof File:** [Download .ots file](proofs/ots_snapshot.txt.ots)
+*   **Snapshot SHA-256:** `7a22b002e73ee07fea3820adc2ecea2a92cb96fff67eab47baf31a9ad8d5ae9d`
+*   **How to Verify:** Drag and drop the `.ots` file into [OpenTimestamps.org](https://opentimestamps.org/).
