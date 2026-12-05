@@ -1,3 +1,13 @@
+---
+title: Sunnyware
+emoji: 🤖
+colorFrom: blue
+colorTo: green
+sdk: gradio
+sdk_version: 4.44.0
+app_file: app.py
+pinned: false
+---
 Last updated: 2026-12-05T18:08:38Z
 
 ---
