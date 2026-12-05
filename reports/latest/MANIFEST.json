@@ -1,14 +1,14 @@
 {
-  "timestamp_utc": "2026-12-05T19-15-54Z",
-  "commit": "72e734e2e189df0b9c221b1d0d88a28123021d36",
-  "commit_short": "72e734e",
-  "version": "1.135.0",
+  "timestamp_utc": "2026-12-05T19-40-53Z",
+  "commit": "2592f4354046099b0041321762a8b97548b63048",
+  "commit_short": "2592f43",
+  "version": "1.136.0",
   "reports": {
     "system_monitor": {
       "exit_code": 0,
       "normalized_exit": 0,
-      "sha256": "1c45f34e0374b62776d4dde1d58dedb0dd2db228684e0dbfa64355a19acf013d",
-      "bytes": 10427,
+      "sha256": "8f62f3b3c4b5bbd7c87689eb5f16d97bb8a4b8a74cfd021b1dccb21514290c46",
+      "bytes": 10411,
       "file": "system_monitor.txt"
     },
     "pre_push_check": {
@@ -35,8 +35,8 @@
     "smoke_remote": {
       "exit_code": 0,
       "normalized_exit": 0,
-      "sha256": "ef9ad35388e29e445867acde618b6b00af484f22265927a5440345e59405de4c",
-      "bytes": 3044,
+      "sha256": "a8d8b707f7f85f3afdd3229130d91d734ddd59be3cff6858f5891f5239e83e1f",
+      "bytes": 2989,
       "file": "smoke_remote.txt"
     },
     "security_post_deploy": {
@@ -55,12 +55,12 @@
     }
   },
   "chain": {
-    "index": 120,
-    "timestamp_utc": "2026-12-05T19-15-54Z",
-    "commit": "72e734e",
-    "version": "1.135.0",
-    "combined_hash": "49e754074a302e46aa05b27f1858baa9b8494c6d646996c3abb6d8b443b5ff1e",
-    "prev_block_hash": "2b2c0734fb929701e5b5d3121546c15582086514467aef75b344f47d5335474e",
-    "block_hash": "952b5e0b1c971c46f0827b00fb5b05ff2a059df13ae90b320462c2242af6e9a7"
+    "index": 121,
+    "timestamp_utc": "2026-12-05T19-40-53Z",
+    "commit": "2592f43",
+    "version": "1.136.0",
+    "combined_hash": "bed443cb620287e4d77a062c1a300751365982398a2249f2f83cab37dc1f4de6",
+    "prev_block_hash": "952b5e0b1c971c46f0827b00fb5b05ff2a059df13ae90b320462c2242af6e9a7",
+    "block_hash": "1d2b94342448a2e3344258990ec12598e544a5f6f2cabc7c3971827b65d0c1e0"
   }
 }
