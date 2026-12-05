@@ -10,14 +10,14 @@ try:
     from opentimestamps.core.serialize import StreamSerializationContext
     from opentimestamps.core.timestamp import DetachedTimestampFile, Timestamp
 except ImportError:
-    print("❌ The 'opentimestamps' library is missing. Install it with:")
-    print("   pip install opentimestamps")
+    print("❌ The 'opentimestamps' library is missing.")
     sys.exit(1)
 
 def main():
-    # 1. Create the snapshot file
-    snapshot_file = "reports/ots_snapshot.txt"
-    os.makedirs(os.path.dirname(snapshot_file), exist_ok=True)
+    # Ensure the proofs directory exists and is tracked
+    proof_dir = "proofs"
+    os.makedirs(proof_dir, exist_ok=True)
+    snapshot_file = os.path.join(proof_dir, "ots_snapshot.txt")
     
     commit = "unknown"
     try:
@@ -31,22 +31,15 @@ def main():
         f.write(f"Commit: {commit}\nTimestamp: {timestamp}\n")
     print(f"📄 Created snapshot: {snapshot_file}")
 
-    # 2. Compute SHA-256 hash of the snapshot
     with open(snapshot_file, "rb") as f:
         file_bytes = f.read()
     sha256 = hashlib.sha256(file_bytes).digest()
+    hex_hash = hashlib.sha256(file_bytes).hexdigest()
 
-    # 3. Create the timestamp object
     stamp = Timestamp(sha256)
     dtf = DetachedTimestampFile(OpSHA256(), stamp)
 
-    # 4. Submit to public calendar servers
-    calendars = [
-        "https://ots.btc.catallaxy.com",
-        "https://a.calendar.opentimestamps.org",
-        "https://b.calendar.opentimestamps.org",
-    ]
-
+    calendars = ["https://ots.btc.catallaxy.com", "https://a.calendar.opentimestamps.org"]
     submitted = False
     for cal_url in calendars:
         try:
@@ -59,19 +52,18 @@ def main():
             break
         except Exception as e:
             print(f"⚠️ Calendar {cal_url} failed: {e}")
-            continue
 
     if not submitted:
-        print("❌ All calendar servers failed. Could not create proof.")
+        print("❌ All calendar servers failed.")
         sys.exit(1)
 
-    # 5. Save the .ots proof file
     out_path = snapshot_file + ".ots"
     with open(out_path, "wb") as f:
         ctx = StreamSerializationContext(f)
         dtf.serialize(ctx)
     
     print(f"✅ Proof saved: {out_path} ({os.path.getsize(out_path)} bytes)")
+    print(f"SHA256_HASH={hex_hash}")
 
 if __name__ == "__main__":
     main()

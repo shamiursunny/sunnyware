@@ -28,6 +28,32 @@ import sys
 import time
 from pathlib import Path
 
+def update_readme_timestamp():
+    """Update the README with the current UTC timestamp."""
+    import datetime
+    import re
+    readme_path = "README.md"
+    if not os.path.exists(readme_path):
+        return
+
+    with open(readme_path, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Format: Last updated: 2026-12-06T07:04:00Z
+    timestamp = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    ts_str = f"Last updated: {timestamp}"
+
+    # Check if the timestamp already exists and replace it, or add it to the top
+    if "Last updated:" in content:
+        content = re.sub(r'Last updated: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z', ts_str, content)
+    else:
+        content = f"{ts_str}\n\n{content}"
+
+    with open(readme_path, "w", encoding="utf-8") as f:
+        f.write(content)
+    print(f"✅ Updated README timestamp to {timestamp}")
+
+
 def run_ots_stamp():
     """Run the OpenTimestamps stamping script."""
     import subprocess, sys, os
@@ -192,6 +218,9 @@ def main():
         return 0
 
     msg = args.message or ("chore(release): v" + version)
+    # --- Update README Timestamp ---
+    update_readme_timestamp()
+
     run("git add", ["git", "add", "-A"])
     ok_commit, dur = run("git commit", ["git", "commit", "-m", msg])
     ok_tag, _ = run("git tag", ["git", "tag", "-a", "v" + version, "-m", "Release v" + version])
@@ -200,7 +229,44 @@ def main():
     print("\n======================================================================")
     print("  > OpenTimestamps Blockchain Stamping")
     print("======================================================================")
-    run_ots_stamp()
+    
+    import subprocess
+    # Run the stamping script and capture output to get the hash
+    stamp_result = subprocess.run([sys.executable, "scripts/ots_stamp.py"], capture_output=True, text=True)
+    print(stamp_result.stdout)
+    
+    if stamp_result.returncode == 0 and "SHA256_HASH=" in stamp_result.stdout:
+        hex_hash = [line for line in stamp_result.stdout.splitlines() if line.startswith("SHA256_HASH=")][0].split("=")[1]
+        
+        # Update README
+        readme_path = "README.md"
+        if os.path.exists(readme_path):
+            with open(readme_path, "r", encoding="utf-8") as f:
+                readme_content = f.read()
+            
+            # Remove old OTS section if it exists
+            readme_content = re.sub(r'\n### ⛓️ Verifiable Blockchain Integrity.*?(?=\n###|\Z)', '', readme_content, flags=re.DOTALL)
+            
+            ots_markdown = f"""
+### ⛓️ Verifiable Blockchain Integrity
+This deployment is cryptographically anchored to the Bitcoin blockchain using OpenTimestamps.
+*   **Latest Proof File:** [Download .ots file](proofs/ots_snapshot.txt.ots)
+*   **Snapshot SHA-256:** `{hex_hash}`
+*   **How to Verify:** Drag and drop the `.ots` file into [OpenTimestamps.org](https://opentimestamps.org/).
+"""
+            # Append to README (or insert before the footer)
+            readme_content += ots_markdown
+            
+            with open(readme_path, "w", encoding="utf-8") as f:
+                f.write(readme_content)
+            print("✅ Appended blockchain proof to README.md")
+            
+            # Commit the proof and README
+            subprocess.run(["git", "add", "proofs/", "README.md"])
+            subprocess.run(["git", "commit", "-m", "chore: add blockchain OTS proof and update README"])
+    else:
+        print("⚠️ OTS stamping failed, continuing without updating README.")
+        
 
     results.append(("commit_and_tag", "PASS" if (ok_commit and ok_tag) else "FAIL", dur, "v" + version))
     if not (ok_commit and ok_tag):
