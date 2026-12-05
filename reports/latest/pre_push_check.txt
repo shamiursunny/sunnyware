@@ -85,11 +85,8 @@
  4. Git working-tree check
 ======================================================================
   changes:
-     M proofs/ots_snapshot.txt
-     M scripts/ship.py
      M src/sunnyware/__init__.py
-    ?? scripts/patch_ots_error.py
-  [PASS] 4 change(s), no secrets or junk detected
+  [PASS] 1 change(s), no secrets or junk detected
 
 ======================================================================
  5. Live HF Space health (soft check)
