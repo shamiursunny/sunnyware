@@ -1,7 +1,7 @@
 # Sunnyware - Project Resume
 
-> **Version:** `1.124.0` | **Released:** `2026-12-05T05-56-20Z` | **Commit:** `9bf2e34`
-> **Chain:** 110 blocks | **Head:** `bd84f30be87f4d4d...`
+> **Version:** `1.125.0` | **Released:** `2026-12-05T06-20-25Z` | **Commit:** `d0c2a5b`
+> **Chain:** 111 blocks | **Head:** `a0bee6ef05afa31f...`
 > **Deployments:** 17/19 verified | **Health:** 100.0/100 (A+)
 
 > **Auto-generated on every ship.** Do not edit manually.
@@ -13,13 +13,14 @@ Sunnyware is a production-grade, self-verifying AI orchestration platform.
 ## Headline Metrics
 | Metric | Current Value |
 |--------|--------------|
-| **Current version** | `v1.124.0` |
-| **Total releases** | 110 (blocks) |
+| **Current version** | `v1.125.0` |
+| **Total releases** | 111 (blocks) |
 | **Health** | **100.0 / 100 (A+)** |
 
 ## Release Milestones
 | # | Version | Commit | Released |
 |---|---------|--------|----------|
+| 110 | `v1.125.0` | `d0c2a5b` | 2026-12-05T06-20-25Z |
 | 109 | `v1.124.0` | `9bf2e34` | 2026-12-05T05-56-20Z |
 | 108 | `v1.123.0` | `93bcd4f` | 2026-12-05T05-42-01Z |
 | 107 | `v1.122.0` | `3c3321d` | 2026-12-03T11-06-32Z |
@@ -29,4 +30,3 @@ Sunnyware is a production-grade, self-verifying AI orchestration platform.
 | 103 | `v1.118.0` | `ca75787` | 2026-11-30T17-41-07Z |
 | 102 | `v1.117.0` | `c8c0f94` | 2026-11-28T17-07-47Z |
 | 101 | `v1.116.0` | `a42c0f1` | 2026-11-26T17-36-53Z |
-| 100 | `v1.115.0` | `f49db53` | 2026-11-25T18-26-48Z |
