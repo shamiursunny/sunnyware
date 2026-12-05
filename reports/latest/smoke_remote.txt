@@ -1,10 +1,10 @@
 
 --- 1. Local git HEAD ---
-  OK  HEAD: dc8909250594
+  OK  HEAD: 31d64534feb3
 
 --- 2. HF Space status ---
   OK  Stage: RUNNING
-  OK  SHA match: dc8909250594
+  WARN SHA mismatch (HF rebuild in progress): remote=745a9fe1d874 local=31d64534feb3
 
 --- 3. API endpoints ---
   OK  GET /ui -> 200

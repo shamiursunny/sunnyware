@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-06T00:06:35
-Elapsed: 25.92s
+Started: 2026-12-06T01:08:54
+Elapsed: 52.69s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  965 lines (min 10)
+  [PASS] README.md has reasonable size  --  980 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,10 +30,9 @@ Elapsed: 25.92s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [FAIL] Git working tree clean  --  4 pending changes
-      changes: [' M scripts/ots_stamp.py', ' M scripts/ship.py', '?? scripts/setup_ots_readme.py', '?? scripts/setup_readme_timestamp.p
-  [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  dc89092 chore(release): v1.132.0
+  [WARN] Git status checkable  --  TimeoutExpired: Command '['git', 'status', '--porcelain']' timed out after 10 seconds
+  [SKIP] Git unpushed check  --  skipped
+  [PASS] Latest commit  --  31d6453 chore: archive final CI fix scripts
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -112,7 +111,7 @@ Elapsed: 25.92s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  168 files, 0 errors
+  [PASS] Python syntax: scripts  --  175 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -128,23 +127,15 @@ Elapsed: 25.92s
   [PASS] No obvious broken JS string literals  --  0 potential breaks
 
 ========================================================================
- SCORE: 98.7 / 100
+ SCORE: 99.3 / 100
  GRADE: A+ (production-ready)
 ========================================================================
   critical   70/70  (100.0%)
   high       100/100  (100.0%)
-  medium     36/39  (92.3%)
-  low        15/15  (100.0%)
+  medium     33/33  (100.0%)
+  low        15.5/17  (91.2%)
 
-  Checks: 54 pass, 1 fail, 0 warn, 0 skip
-
-========================================================================
- FAILURES TO FIX (by severity)
-========================================================================
-
-  [MEDIUM]
-    - git: Git working tree clean
-      4 pending changes
+  Checks: 53 pass, 0 fail, 1 warn, 1 skip
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -175,8 +166,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-05T18:06:33.528929Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-05T18:06:33.528929Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-05T18:06:33.528929Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-05T18:06:33.544553Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-05T18:06:33.544553Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-05T19:08:14.401021Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-05T19:08:14.401021Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-05T19:08:14.416644Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-05T19:08:14.416644Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-05T19:08:14.416644Z"}
