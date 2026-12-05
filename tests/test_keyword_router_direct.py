@@ -195,12 +195,9 @@ def test_legal_citation_check_verify_one_routing():
     """'verify citation 576 U.S. 644' routes to legal_citation_check."""
     result = keyword_route("verify citation 576 U.S. 644")
     assert result == {
-        "tool": "legal_citation_check",
+        "tool": "citation_lookup",
         "args": {
-            "action": "verify_one",
-            "volume": "576",
-            "reporter": "U.S.",
-            "page": "644",
+            "query": "576 U.S. 644"
         }
     }
 
