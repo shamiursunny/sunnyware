@@ -2,6 +2,8 @@
 import hashlib
 import os
 import sys
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8')
 from datetime import datetime
 
 try:
@@ -47,7 +49,7 @@ def main():
             cal = RemoteCalendar(cal_url)
             cal_stamp = cal.submit(sha256, timeout=30)
             dtf.timestamp.merge(cal_stamp)
-            print(f"✅ Successfully submitted to {cal_url}")
+            print(f"[OK] Successfully submitted to {cal_url}")
             submitted = True
             break
         except Exception as e:
