@@ -30,3 +30,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=shamiursunny_sunnyware
+            -Dsonar.organization=shamiursunny
+            -Dsonar.sources=src,scripts
+            -Dsonar.tests=src/sunnyware/tests
+            -Dsonar.python.coverage.reportPaths=coverage.xml
+            -Dsonar.exclusions=**/__pycache__/**, **/.venv/**, **/node_modules/**, **/reports/**, **/static/**
+            -Dsonar.newCode.referenceBranch=main

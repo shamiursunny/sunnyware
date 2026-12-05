@@ -14,7 +14,7 @@ FAIL=0
 check() {
     local name="$1"
     local result="$2"
-    if [ "$result" = "0" ]; then
+    if [[ "$result" = "0" ]]; then
         echo "  ✓ $name"
         PASS=$((PASS + 1))
     else
@@ -33,7 +33,7 @@ check "GET /health/live" "$?"
 
 # 2. Readiness — this catches lifespan bug
 READY_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL/health/ready" 2>/dev/null)
-if [ "$READY_STATUS" = "200" ]; then
+if [[ "$READY_STATUS" = "200" ]]; then
     check "GET /health/ready (200)" "0"
 else
     check "GET /health/ready (got $READY_STATUS, expected 200)" "1"
@@ -57,7 +57,7 @@ RUN_STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
     -H "Content-Type: application/json" \
     -d '{"input":"hello","session_id":"smoke"}' 2>/dev/null)
 
-if [ "$RUN_STATUS" = "200" ]; then
+if [[ "$RUN_STATUS" = "200" ]]; then
     check "POST /api/agent/run (200)" "0"
 else
     check "POST /api/agent/run (got $RUN_STATUS, expected 200)" "1"
@@ -78,7 +78,7 @@ fi
 READY_BODY=$(curl -sf "$URL/health/ready" 2>/dev/null || echo "")
 NEON_STATUS=$(echo "$READY_BODY" | grep -o '"neon": *"[^"]*"' | grep -o '"[^"]*"$' | tr -d '"' || echo "unknown")
 
-if [ "$NEON_STATUS" = "ok" ] || [ "$NEON_STATUS" = "not_configured" ]; then
+if [[ "$NEON_STATUS" = "ok" ]] || [[ "$NEON_STATUS" = "not_configured" ]]; then
     check "Neon status: $NEON_STATUS" "0"
 else
     check "Neon status: $NEON_STATUS (expected ok or not_configured)" "1"
@@ -88,7 +88,7 @@ fi
 READY_BODY2=$(curl -sf "$URL/health/ready" 2>/dev/null || echo "")
 LLM_STATUS=$(echo "$READY_BODY2" | grep -o '"llm": *"[^"]*"' | grep -o '"[^"]*"$' | tr -d '"' || echo "unknown")
 
-if [ "$LLM_STATUS" = "ok" ]; then
+if [[ "$LLM_STATUS" = "ok" ]]; then
     LLM_SESSION="smoke-llm-$(date +%s)-$$"
     LLM_PAYLOAD="{\"input\":\"Reply with only the word pong.\",\"session_id\":\"$LLM_SESSION\"}"
     LLM_RESP=$(curl -sf --max-time 90 -X POST "$URL/api/agent/run" \
@@ -100,7 +100,7 @@ if [ "$LLM_STATUS" = "ok" ]; then
         check "LLM round-trip: missing content" "1"
     fi
     curl -sf -X DELETE "$URL/api/sessions/$LLM_SESSION" > /dev/null 2>&1 || true
-elif [ "$LLM_STATUS" = "not_configured" ] || [ "$LLM_STATUS" = "error" ]; then
+elif [[ "$LLM_STATUS" = "not_configured" ]] || [[ "$LLM_STATUS" = "error" ]]; then
     check "LLM status: $LLM_STATUS (skipping round-trip)" "0"
 else
     check "LLM status: $LLM_STATUS" "1"
@@ -132,7 +132,7 @@ fi
 READY_BODY3=$(curl -sf "$URL/health/ready" 2>/dev/null || echo "")
 LLM_STATUS_MT=$(echo "$READY_BODY3" | grep -o '"llm": *"[^"]*"' | grep -o '"[^"]*"$' | tr -d '"' || echo "unknown")
 
-if [ "$LLM_STATUS_MT" = "ok" ]; then
+if [[ "$LLM_STATUS_MT" = "ok" ]]; then
     MT_SESSION="smoke-multiturn-$(date +%s)"
 
     # Turn 1: introduce name
@@ -156,7 +156,7 @@ if [ "$LLM_STATUS_MT" = "ok" ]; then
 
     # Cleanup
     curl -sf -X DELETE "$URL/api/sessions/$MT_SESSION" > /dev/null 2>&1 || true
-elif [ "$LLM_STATUS_MT" = "error" ] || [ "$LLM_STATUS_MT" = "not_configured" ]; then
+elif [[ "$LLM_STATUS_MT" = "error" ]] || [[ "$LLM_STATUS_MT" = "not_configured" ]]; then
     check "Multi-turn context: skipped (LLM $LLM_STATUS_MT)" "0"
 else
     check "Multi-turn context: LLM status $LLM_STATUS_MT" "1"
@@ -181,7 +181,7 @@ fi
 READY_BODY6=$(curl -sf "$URL/health/ready" 2>/dev/null || echo "")
 LLM_STATUS_6=$(echo "$READY_BODY6" | grep -o '"llm": *"[^"]*"' | grep -o '"[^"]*"$' | tr -d '"' || echo "unknown")
 
-if [ "$LLM_STATUS_6" = "ok" ]; then
+if [[ "$LLM_STATUS_6" = "ok" ]]; then
     ORCH_SESSION="smoke-orch-$(date +%s)"
     ORCH_RESP=$(curl -sf -X POST "$URL/api/agent/run" \
         -H "Content-Type: application/json" \
@@ -201,7 +201,7 @@ if [ "$LLM_STATUS_6" = "ok" ]; then
 
     # Cleanup
     curl -sf -X DELETE "$URL/api/sessions/$ORCH_SESSION" > /dev/null 2>&1 || true
-elif [ "$LLM_STATUS_6" = "error" ] || [ "$LLM_STATUS_6" = "not_configured" ]; then
+elif [[ "$LLM_STATUS_6" = "error" ]] || [[ "$LLM_STATUS_6" = "not_configured" ]]; then
     check "Orchestrator: skipped (LLM $LLM_STATUS_6)" "0"
 else
     check "Orchestrator: LLM status $LLM_STATUS_6" "1"
@@ -312,14 +312,14 @@ fi
 # Fetch history, grab first event id, rewind to it, verify count
 FIRST_EVENT_ID=$(echo "$HIST_RESP" | python -c "import sys,json; d=json.load(sys.stdin); print(d['events'][0]['id'] if d.get('events') else '')" 2>/dev/null || echo "")
 
-if [ -n "$FIRST_EVENT_ID" ]; then
+if [[ -n "$FIRST_EVENT_ID" ]]; then
     REWIND_RESP=$(curl -sf -X POST "$URL/api/sessions/$HIST_SESSION/rewind" \
         -H "Content-Type: application/json" \
         -d "{\"to_event\":$FIRST_EVENT_ID}" 2>/dev/null || echo "")
     if echo "$REWIND_RESP" | grep -q '"deleted_count"'; then
         AFTER_RESP=$(curl -sf "$URL/api/sessions/$HIST_SESSION/history" 2>/dev/null || echo "")
         AFTER_COUNT=$(echo "$AFTER_RESP" | python -c "import sys,json; print(json.load(sys.stdin)['count'])" 2>/dev/null || echo "-1")
-        if [ "$AFTER_COUNT" = "1" ]; then
+        if [[ "$AFTER_COUNT" = "1" ]]; then
             check "Session rewind: truncated to 1 event" "0"
         else
             check "Session rewind: after-count was $AFTER_COUNT (expected 1)" "1"
@@ -506,7 +506,7 @@ fi
 # 31. Request ID header (Part 17)
 RID_HEADER=$(curl -s -o /dev/null -D - "$URL/health/live" 2>/dev/null | grep -i "x-request-id" || echo "")
 
-if [ -n "$RID_HEADER" ]; then
+if [[ -n "$RID_HEADER" ]]; then
     check "Request ID: x-request-id header present" "0"
 else
     check "Request ID: header missing" "1"
@@ -584,11 +584,11 @@ fi
 METRICS_PERSIST=$(curl -sf "$URL/metrics" 2>/dev/null | grep -o '"persist"' || echo "")
 FLUSH_RESP=$(curl -sf -X POST "$URL/api/metrics/flush" 2>/dev/null || echo "")
 
-if [ -n "$METRICS_PERSIST" ] && echo "$FLUSH_RESP" | grep -q '"flushed_keys"'; then
+if [[ -n "$METRICS_PERSIST" ]] && echo "$FLUSH_RESP" | grep -q '"flushed_keys"'; then
     check "Persistent metrics: /metrics has persist + flush works" "0"
 elif echo "$FLUSH_RESP" | grep -q '"flushed_keys"'; then
     check "Persistent metrics: flush endpoint works (partial)" "0"
-elif [ -n "$METRICS_PERSIST" ]; then
+elif [[ -n "$METRICS_PERSIST" ]]; then
     check "Persistent metrics: /metrics has persist block (partial)" "0"
 else
     check "Persistent metrics: endpoints missing" "1"
@@ -597,9 +597,9 @@ fi
 # 37. Docs polish (Part 23-docs)
 DOCS_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL/docs" 2>/dev/null || echo "000")
 
-if [ "$DOCS_STATUS" = "200" ]; then
+if [[ "$DOCS_STATUS" = "200" ]]; then
     check "Docs: /docs UI available" "0"
-elif [ "$DOCS_STATUS" = "000" ]; then
+elif [[ "$DOCS_STATUS" = "000" ]]; then
     check "Docs: /docs unreachable (lenient — SPA route)" "0"
 else
     check "Docs: /docs returned $DOCS_STATUS" "1"
@@ -609,7 +609,7 @@ fi
 AUTH_STATUS=$(curl -sf "$URL/api/auth/status" 2>/dev/null || echo "")
 AUTH_ENABLED=$(echo "$AUTH_STATUS" | grep -o '"auth_enabled": *[a-z]*' | awk '{print $2}')
 
-if [ "$AUTH_ENABLED" = "true" ]; then
+if [[ "$AUTH_ENABLED" = "true" ]]; then
     # With auth on, use two keys and verify each sees its own sessions
     KEY1="test-key-1"
     KEY2="test-key-2"
@@ -675,9 +675,9 @@ fi
 UI_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL/ui" 2>/dev/null || echo "000")
 UI_BODY=$(curl -sf "$URL/ui" 2>/dev/null || echo "")
 
-if [ "$UI_STATUS" = "200" ] && echo "$UI_BODY" | grep -qi "sunnyware"; then
+if [[ "$UI_STATUS" = "200" ]] && echo "$UI_BODY" | grep -qi "sunnyware"; then
     check "Web UI: /ui serves chat interface" "0"
-elif [ "$UI_STATUS" = "200" ]; then
+elif [[ "$UI_STATUS" = "200" ]]; then
     check "Web UI: /ui returns 200 (partial)" "0"
 else
     check "Web UI: /ui returned $UI_STATUS" "1"
@@ -687,7 +687,7 @@ fi
 FW_RESP=$(curl -sf "$URL/api/firewall/status" 2>/dev/null || echo "")
 HDR_CHECK=$(curl -s -o /dev/null -D - "$URL/health/live" 2>/dev/null | grep -ci "x-content-type-options" || echo 0)
 
-if echo "$FW_RESP" | grep -q '"security_headers_enabled"' && [ "$HDR_CHECK" -gt 0 ]; then
+if echo "$FW_RESP" | grep -q '"security_headers_enabled"' && [[ "$HDR_CHECK" -gt 0 ]]; then
     check "Firewall: status endpoint + security headers active" "0"
 elif echo "$FW_RESP" | grep -q '"security_headers_enabled"'; then
     check "Firewall: status endpoint works (headers lenient)" "0"
@@ -739,7 +739,7 @@ fi
 echo ""
 echo "=== Results: $PASS passed, $FAIL failed ==="
 
-if [ "$FAIL" -gt 0 ]; then
+if [[ "$FAIL" -gt 0 ]]; then
     echo "FAILED — do not deploy"
     exit 1
 fi

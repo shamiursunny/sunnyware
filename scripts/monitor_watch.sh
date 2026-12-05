@@ -12,7 +12,7 @@ shift || true
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$SCRIPT_DIR")"
 cd "$ROOT"
-if [ ! -f .venv/Scripts/activate ]; then
+if [[ ! -f .venv/Scripts/activate ]]; then
     echo "ERROR: .venv not found"
     exit 1
 fi

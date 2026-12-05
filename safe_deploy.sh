@@ -2,7 +2,7 @@
 # Usage: ./safe_deploy.sh "commit message"
 set -euo pipefail
 MSG="${1:-}"
-if [ -z "$MSG" ]; then
+if [[ -z "$MSG" ]]; then
   echo "Usage: ./safe_deploy.sh \"commit message\""
   exit 1
 fi
@@ -33,12 +33,12 @@ for i in $(seq 1 24); do
   INFO=$(curl -s "https://huggingface.co/api/spaces/shamiur/sunnyware" || echo '{}')
   REMOTE_SHA=$(echo "$INFO" | python -c "import sys,json; print(json.load(sys.stdin).get('sha',''))" 2>/dev/null || echo "")
   STAGE=$(echo "$INFO" | python -c "import sys,json; print(json.load(sys.stdin).get('runtime',{}).get('stage','?'))" 2>/dev/null || echo "?")
-  if [ "$REMOTE_SHA" = "$LOCAL_SHA" ] && [ "$STAGE" = "RUNNING" ]; then
+  if [[ "$REMOTE_SHA" = "$LOCAL_SHA" ]] && [[ "$STAGE" = "RUNNING" ]]; then
     echo "  HF running at $LOCAL_SHA ($((i*15))s elapsed)"
     break
   fi
   echo "  [${i}/24] stage=$STAGE sha=${REMOTE_SHA:0:12} (want ${LOCAL_SHA:0:12})"
-  if [ $i -eq 24 ]; then
+  if [[ $i -eq 24 ]]; then
     echo "  TIMEOUT waiting for HF rebuild"
     exit 1
   fi
