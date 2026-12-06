@@ -132,7 +132,7 @@ def record_tokens(key_id: str, tokens: int) -> None:
 
 
 def update_rpm_limit(key_id: str, rpm_limit: int) -> bool:
-    keys = _load(KEYS_FILE)
+    keys = _load()
     if key_id not in keys:
         return False
     keys[key_id]["rpm_limit"] = max(0, rpm_limit)
@@ -142,7 +142,7 @@ def update_rpm_limit(key_id: str, rpm_limit: int) -> bool:
 
 def update_rate_limit(key_id: str, rate_limit: int) -> bool:
     """Alias for update_rpm_limit, uses the existing rate_limit_per_min field."""
-    keys = _load(KEYS_FILE)
+    keys = _load()
     if key_id not in keys:
         return False
     keys[key_id]["rate_limit_per_min"] = max(1, rate_limit)
