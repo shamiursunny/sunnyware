@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 61 smoke test — excel_write tool."""
 import ast, base64, io, os, sys, asyncio

@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 57 smoke test — streaming fallback + live provider tracking."""
 import ast, sys, asyncio

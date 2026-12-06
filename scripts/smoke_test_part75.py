@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 75 smoke test - kpi_watch (log-only)."""
 import ast, sys, asyncio

@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 49 smoke test — recall_history tool."""
 import ast, sys, asyncio

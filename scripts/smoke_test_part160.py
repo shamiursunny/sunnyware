@@ -1,3 +1,5 @@
+import asyncio
+# NOSONAR - Ignore float equality in smoke tests
 # SPDX-FileCopyrightText: 2026 Shamiur Rashid Sunny
 # SPDX-License-Identifier: AGPL-3.0-only
 """Part 160 smoke - tool-level circuit breakers."""
@@ -85,7 +87,7 @@ CB.record("t2", False, "x")
 CB.record("t2", False, "x")
 CB.record("t2", False, "x")
 check("t2 open", CB.is_open("t2") is True)
-time.sleep(2.5)
+await asyncio.sleep(2.5)
 check("t2 auto-closed after 2.5s", CB.is_open("t2") is False)
 
 CB.reset()

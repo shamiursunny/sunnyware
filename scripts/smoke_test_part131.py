@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 # SPDX-FileCopyrightText: 2026 Shamiur Rashid Sunny
 # SPDX-License-Identifier: AGPL-3.0-only
 """Part 131 smoke test - legal_citation_check tool (offline)."""

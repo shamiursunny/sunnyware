@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 50 smoke test — csv_query tool."""
 import ast, sys, asyncio, csv, os

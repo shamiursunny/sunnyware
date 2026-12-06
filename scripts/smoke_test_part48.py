@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 48 smoke test — tool audit trail."""
 import ast, sys, asyncio

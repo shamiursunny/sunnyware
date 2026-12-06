@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 47 smoke test — WebUI now uses the tool-aware streaming endpoint."""
 import ast

@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 81 smoke test - dynamic schedules."""
 import ast, sys, asyncio

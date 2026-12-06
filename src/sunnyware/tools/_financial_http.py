@@ -1,3 +1,4 @@
+import asyncio
 # SPDX-FileCopyrightText: 2026 Shamiur Rashid Sunny
 # SPDX-License-Identifier: AGPL-3.0-only
 """Part 107: shared HTTP helpers for financial data tools.
@@ -93,6 +94,6 @@ async def get_json(
         except Exception as e:
             last_err = f"{type(e).__name__}: {e}"
             if attempt < retries:
-                time.sleep(0.6)
+                await asyncio.sleep(0.6)
                 continue
     return {"_http_error": last_err or "request failed"}

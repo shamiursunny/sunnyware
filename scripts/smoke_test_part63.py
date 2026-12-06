@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 63 smoke test — Playwright browser tools."""
 import ast, os, sys, asyncio

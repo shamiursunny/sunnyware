@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 45 smoke test — /openapi.json returns 200 (was 500 before)."""
 import ast

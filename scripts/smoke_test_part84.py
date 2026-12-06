@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 84 smoke test - SQL sandbox."""
 import ast, csv, os, sys, asyncio

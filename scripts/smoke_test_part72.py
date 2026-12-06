@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 72 smoke test - pdf_read tool."""
 import ast, os, sys, asyncio

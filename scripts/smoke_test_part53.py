@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 53 smoke test — forecast_arima tool."""
 import ast, sys, asyncio

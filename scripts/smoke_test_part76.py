@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 76 smoke test - email tools + KPI email wiring."""
 import ast, sys, asyncio

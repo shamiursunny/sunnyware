@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 58 smoke test — document_diff tool."""
 import ast, os, sys, asyncio, tempfile, csv

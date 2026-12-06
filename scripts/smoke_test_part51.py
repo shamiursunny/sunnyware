@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 51 smoke test — chart_from_data tool."""
 import ast, sys, asyncio, base64

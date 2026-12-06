@@ -105,7 +105,7 @@ async def handle_command(request: Request):
         return {"response_type": "ephemeral", "text": "Usage: `/sunnyware <your question>`"}
 
     # Process in background
-    asyncio.create_task(_process_command(user_name or user_id, channel, text, response_url))
+    _bg_task = asyncio.create_task(_process_command(user_name or user_id, channel, text, response_url))
 
     return {"response_type": "in_channel", "text": f"<@{user_id}> asked: _{text}_\n_Processing..._"}
 

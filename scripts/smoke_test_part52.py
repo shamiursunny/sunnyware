@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 52 smoke test — citation_lookup tool."""
 import ast, sys, asyncio

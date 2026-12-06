@@ -40,7 +40,7 @@ def update_readme_timestamp():
         content = f.read()
 
     # Format: Last updated: 2026-12-06T07:04:00Z
-    timestamp = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+    timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     ts_str = f"Last updated: {timestamp}"
 
     # Check if the timestamp already exists and replace it, or add it to the top

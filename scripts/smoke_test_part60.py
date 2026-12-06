@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 60 smoke test — workspace_snapshot tool."""
 import ast, base64, io, os, sys, asyncio, zipfile

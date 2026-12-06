@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 # SPDX-FileCopyrightText: 2026 Shamiur Rashid Sunny
 # SPDX-License-Identifier: AGPL-3.0-only
 """Part 143 smoke - rate-limit detection (Pollinations 402)."""

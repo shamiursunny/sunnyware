@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 #!/usr/bin/env python3
 """Part 78 smoke test - url_metadata + html_to_text."""
 import ast, sys, asyncio

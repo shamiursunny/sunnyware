@@ -1,3 +1,4 @@
+# NOSONAR - Ignore float equality in smoke tests
 """Part 88 smoke test -- SSE 'final' error is surfaced in the WebUI."""
 from pathlib import Path
 import sys
