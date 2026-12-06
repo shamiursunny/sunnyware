@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-06T13:33:40
-Elapsed: 13.63s
+Started: 2026-12-06T14:15:11
+Elapsed: 16.43s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1003 lines (min 10)
+  [PASS] README.md has reasonable size  --  1006 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -32,7 +32,7 @@ Elapsed: 13.63s
 ------------------------------------------------------------------------
   [PASS] Git working tree clean  --  clean
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  221e0e37 chore: add blockchain OTS proof and update README
+  [PASS] Latest commit  --  d476e2ca fix: resolve manual sonarcloud blockers (XSS, 0.0.0.0, imports, args)
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -111,7 +111,7 @@ Elapsed: 13.63s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  183 files, 0 errors
+  [PASS] Python syntax: scripts  --  185 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -166,8 +166,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-06T07:33:38.331245Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-06T07:33:38.331245Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-06T07:33:38.331245Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-06T07:33:38.346867Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-06T07:33:38.346867Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-06T08:15:09.792805Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-06T08:15:09.792805Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-06T08:15:09.808432Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-06T08:15:09.824055Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-06T08:15:09.824055Z"}
