@@ -1,3 +1,4 @@
+import html as html_module
 # SPDX-FileCopyrightText: 2026 Shamiur Rashid Sunny
 # SPDX-License-Identifier: AGPL-3.0-only
 """Part 175: SSOReady entry/callback routes.
@@ -164,13 +165,13 @@ async def sso_callback(saml_access_code: str = "", code: str = ""):
       border-radius:6px;font:inherit;cursor:pointer;font-size:13px}}
 </style></head><body>
 <span class="ok">Signed in</span>
-<h1>Welcome, {email}</h1>
+<h1>Welcome, {html_module.escape(str(email))}</h1>
 <p>Your API key (copy it now — it will not be shown again):</p>
-<code class="key" id="key">{api_key}</code>
+<code class="key" id="key">{html_module.escape(str(api_key))}</code>
 <button onclick="navigator.clipboard.writeText(
   document.getElementById('key').textContent);
   this.textContent='Copied!';
-  setTimeout(()=>this.textContent='Copy',1500);">Copy</button>
+  setTimeout(()=>this.textContent='Copied!',1500);">Copy</button>
 <p class="muted">Send this key as <code>X-API-Key: &lt;key&gt;</code>
  or <code>Authorization: Bearer &lt;key&gt;</code> on every request.</p>
 <p class="muted"><a href="/ui">Go to app &rarr;</a></p>
