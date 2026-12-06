@@ -1,4 +1,3 @@
-import html
 # SPDX-FileCopyrightText: 2026 Shamiur Rashid Sunny
 # SPDX-License-Identifier: AGPL-3.0-only
 """Part 175: SSOReady entry/callback routes.
@@ -15,6 +14,7 @@ Admin routes use auth.role_for_key() so both SUNNYWARE_API_ROLES env
 keys AND SSO-issued api keys work for admin access.
 """
 
+from fastapi.responses import HTMLResponse
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, HTMLResponse, RedirectResponse
 
@@ -105,17 +105,17 @@ async def sso_callback(saml_access_code: str = "", code: str = ""):
         from .. import sso as _sso
         from .. import user_store as _us
     except Exception as e:
-        return html.escape(HTMLResponse)(f"<h1>SSO error</h1><pre>{e}</pre>",
+        return HTMLResponse(f"<h1>SSO error</h1><pre>{e}</pre>",
                             status_code=500)
     if not _sso.enabled():
-        return html.escape(HTMLResponse)(
+        return HTMLResponse(
             "<h1>SSO not configured</h1>"
             "<p>Set <code>SSOREADY_API_KEY</code> to enable.</p>",
             status_code=501,
         )
     access_code = saml_access_code or code
     if not access_code:
-        return html.escape(HTMLResponse)(
+        return HTMLResponse(
             "<h1>Missing SAML access code</h1>"
             "<p>Query params <code>saml_access_code</code> or "
             "<code>code</code> are required.</p>",
@@ -123,7 +123,7 @@ async def sso_callback(saml_access_code: str = "", code: str = ""):
         )
     r = await _sso.redeem(access_code)
     if not r.get("ok"):
-        return html.escape(HTMLResponse)(
+        return HTMLResponse(
             f"<h1>SSO failed</h1><pre>{r.get('error', 'unknown')}</pre>",
             status_code=502,
         )
@@ -143,7 +143,7 @@ async def sso_callback(saml_access_code: str = "", code: str = ""):
     except Exception:
         pass
 
-    return html.escape(HTMLResponse)(f"""<!doctype html>
+    return HTMLResponse(f"""<!doctype html>
 <html><head><meta charset="utf-8">
 <title>Sunnyware - Signed In</title>
 <style>
