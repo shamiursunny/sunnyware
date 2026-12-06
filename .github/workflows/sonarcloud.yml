@@ -37,5 +37,5 @@ jobs:
             -Dsonar.sources=src,scripts
             -Dsonar.tests=src/sunnyware/tests
             -Dsonar.python.coverage.reportPaths=coverage.xml
-            -Dsonar.exclusions=**/__pycache__/**, **/.venv/**, **/node_modules/**, **/reports/**, **/static/**
+            -Dsonar.exclusions=**/__pycache__/**,**/.venv/**,**/node_modules__/**,**/reports/**,**/static/**
             -Dsonar.newCode.referenceBranch=main
