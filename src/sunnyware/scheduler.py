@@ -166,8 +166,7 @@ async def _loop():
         try:
             await asyncio.sleep(check)
         except asyncio.CancelledError:
-        raise
-            break
+            raise
 
 
 def start():
