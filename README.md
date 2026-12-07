@@ -9,11 +9,34 @@ app_file: app.py
 pinned: false
 ---
 
+### 🌐 Live Website
+
+**Primary URL:** [https://sunnyware.app](https://sunnyware.app)
+
+Sunnyware is publicly accessible at **`sunnyware.app`** — a custom domain secured with **Cloudflare** (SSL/TLS, DDoS protection) and routed to a **Hugging Face Space** backend via a Cloudflare Worker reverse proxy.
+
+| Endpoint | URL |
+|----------|-----|
+| **Chat UI** | [https://sunnyware.app/ui](https://sunnyware.app/ui) |
+| **Status Dashboard** | [https://sunnyware.app/status](https://sunnyware.app/status) |
+| **Admin Panel** | [https://sunnyware.app/admin](https://sunnyware.app/admin) |
+| **API Docs** | [https://sunnyware.app/docs](https://sunnyware.app/docs) |
+| **Health Check** | [https://sunnyware.app/health/ready](https://sunnyware.app/health/ready) |
+| **MCP Endpoint** | [https://sunnyware.app/mcp](https://sunnyware.app/mcp) |
+
+**Infrastructure:**
+- **Domain:** `sunnyware.app` (with `www.sunnyware.app` redirect)
+- **DNS & Proxy:** Cloudflare (SSL/TLS, caching, DDoS protection)
+- **Backend Host:** Hugging Face Spaces (free tier, 24/7 uptime)
+- **Deployment:** Automated via `python scripts/ship.py`
+- **Blockchain Trust:** Every deploy anchored to Bitcoin via OpenTimestamps
+- **Code Quality:** SonarCloud (Grade A, 0 issues)
+
+---
+
 ### 🔍 Third-Party Code Verification
 
 [![SonarCloud Analysis](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml/badge.svg)](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml)
-
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=shamiursunny_sunnyware&metric=alert_status)](https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware)
 
 This project is continuously analyzed by **SonarCloud** for Security, Reliability, and Maintainability:
 *   **Live Dashboard:** [https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware](https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware)
