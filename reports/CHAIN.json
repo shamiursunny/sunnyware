@@ -1213,5 +1213,23 @@
     "combined_hash": "f454f88b19f7e739f0dcb1d49ed9b90537f42b8b0ff7fdcf312141802f81bcc5",
     "prev_block_hash": "c43a7de1c545ba96c79d4164aa90ce59c4822afd1b6e8a1802bff8fdddda8e23",
     "block_hash": "b1bf2295a239136a8329dabf88f69f9e10c88a91a6ca969a94fd53814f83a987"
+  },
+  {
+    "index": 135,
+    "timestamp_utc": "2026-12-07T05-39-49Z",
+    "commit": "544ad0b",
+    "version": "1.150.0",
+    "combined_hash": "e4b7ccbf6a23df7dc713dc3eff1da1cba66b0589710640137f7a08da9127bf37",
+    "prev_block_hash": "b1bf2295a239136a8329dabf88f69f9e10c88a91a6ca969a94fd53814f83a987",
+    "block_hash": "85d0c5caee2fdfc2d45d573298513a471bbb778fed5d7b7553ece641b306af90"
+  },
+  {
+    "index": 136,
+    "timestamp_utc": "2026-12-07T05-47-55Z",
+    "commit": "f87133d",
+    "version": "1.151.0",
+    "combined_hash": "68772fb8e56a33d1ae35c2c962a55bab86fdcde46d9990c400ba95dfd974ecdd",
+    "prev_block_hash": "85d0c5caee2fdfc2d45d573298513a471bbb778fed5d7b7553ece641b306af90",
+    "block_hash": "03e0a4e0fee11546faafde1341f0038568a044c18549a15826f4706e636d0e3d"
   }
 ]

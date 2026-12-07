@@ -85,8 +85,21 @@
  4. Git working-tree check
 ======================================================================
   changes:
+     M HANDSOFF.md
+     M README.md
+     M RESUME.md
+     M WORKFLOW.md
+     M reports/CHAIN.json
+     M reports/latest/MANIFEST.json
+     M reports/latest/pre_push_check.txt
+     M reports/latest/pre_push_check.txt.sha256
+     M reports/latest/smoke_remote.txt
+     M reports/latest/smoke_remote.txt.sha256
+     M reports/latest/system_monitor.txt
+     M reports/latest/system_monitor.txt.sha256
      M src/sunnyware/__init__.py
-  [PASS] 1 change(s), no secrets or junk detected
+    ?? scripts/fix_scheduler_syntax.py
+  [PASS] 14 change(s), no secrets or junk detected
 
 ======================================================================
  5. Live HF Space health (soft check)
