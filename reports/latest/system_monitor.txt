@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-08T00:04:52
-Elapsed: 13.8s
+Started: 2026-12-08T00:13:29
+Elapsed: 25.99s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1111 lines (min 10)
+  [PASS] README.md has reasonable size  --  1114 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,10 +30,9 @@ Elapsed: 13.8s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [FAIL] Git working tree clean  --  5 pending changes
-      changes: ['?? scripts/_archive/add_sonar_badge.py', '?? scripts/_archive/fix_readme_badge_and_website.py', '?? scripts/_archive/f
+  [PASS] Git working tree clean  --  clean
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  2c0a8410 fix(ship): update OTS template to link both files
+  [PASS] Latest commit  --  f3eebb44 chore: archive ots readme links fix script
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -128,23 +127,15 @@ Elapsed: 13.8s
   [PASS] No obvious broken JS string literals  --  0 potential breaks
 
 ========================================================================
- SCORE: 98.7 / 100
+ SCORE: 100.0 / 100
  GRADE: A+ (production-ready)
 ========================================================================
   critical   70/70  (100.0%)
   high       100/100  (100.0%)
-  medium     36/39  (92.3%)
+  medium     39/39  (100.0%)
   low        15/15  (100.0%)
 
-  Checks: 54 pass, 1 fail, 0 warn, 0 skip
-
-========================================================================
- FAILURES TO FIX (by severity)
-========================================================================
-
-  [MEDIUM]
-    - git: Git working tree clean
-      5 pending changes
+  Checks: 55 pass, 0 fail, 0 warn, 0 skip
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -175,8 +166,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T18:04:50.698646Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T18:04:50.698646Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T18:04:50.698646Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T18:04:50.714269Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T18:04:50.714269Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T18:13:27.677062Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T18:13:27.677062Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T18:13:27.677062Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T18:13:27.692685Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T18:13:27.692685Z"}
