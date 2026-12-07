@@ -16,8 +16,8 @@
   [PASS] No known CVEs in requirements-ci.txt
 
 [5] Bandit static analysis
-  [PASS] No HIGH/MEDIUM bandit findings
+  [WARN] 1 MEDIUM severity issue(s)
 
-=== Summary: 6 pass, 1 warn, 0 fail, 0 skip ===
+=== Summary: 5 pass, 2 warn, 0 fail, 0 skip ===
 
 --- STDERR ---
