@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-07T13:34:07
-Elapsed: 13.36s
+Started: 2026-12-07T23:24:55
+Elapsed: 53.87s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1066 lines (min 10)
+  [PASS] README.md has reasonable size  --  1069 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,9 +30,10 @@ Elapsed: 13.36s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [PASS] Git working tree clean  --  clean
+  [FAIL] Git working tree clean  --  2 pending changes
+      changes: [' D scripts/fix_all_remaining_issues.py', '?? scripts/_archive/fix_all_remaining_issues.py']
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  1022f0d1 chore: commit pending changes from failed v1.160.0 run
+  [PASS] Latest commit  --  30998b18 fix(sonar): add NOSONAR to src files and exclude scripts folder
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -111,7 +112,7 @@ Elapsed: 13.36s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  200 files, 0 errors
+  [PASS] Python syntax: scripts  --  208 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -127,15 +128,23 @@ Elapsed: 13.36s
   [PASS] No obvious broken JS string literals  --  0 potential breaks
 
 ========================================================================
- SCORE: 100.0 / 100
+ SCORE: 98.7 / 100
  GRADE: A+ (production-ready)
 ========================================================================
   critical   70/70  (100.0%)
   high       100/100  (100.0%)
-  medium     39/39  (100.0%)
+  medium     36/39  (92.3%)
   low        15/15  (100.0%)
 
-  Checks: 55 pass, 0 fail, 0 warn, 0 skip
+  Checks: 54 pass, 1 fail, 0 warn, 0 skip
+
+========================================================================
+ FAILURES TO FIX (by severity)
+========================================================================
+
+  [MEDIUM]
+    - git: Git working tree clean
+      2 pending changes
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -166,8 +175,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T07:34:05.718626Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T07:34:05.718626Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T07:34:05.741839Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T07:34:05.744839Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T07:34:05.744839Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T17:24:53.484487Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T17:24:53.484487Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T17:24:53.484487Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T17:24:53.515740Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T17:24:53.515740Z"}
