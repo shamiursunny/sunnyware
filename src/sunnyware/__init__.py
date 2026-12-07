@@ -14,3 +14,4 @@ __license__ = "AGPL-3.0-only"
 # Trigger SonarCloud A-Rating rescan
 # Trigger Sonar rescan
 # Trigger Sonar rescan
+# Trigger Sonar rescan
