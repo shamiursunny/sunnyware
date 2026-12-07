@@ -1186,5 +1186,14 @@
     "combined_hash": "422a2238eefc3d0d78c1c19cbed149f8c0636a2d583581c4a75d2997af476aa7",
     "prev_block_hash": "8558290e42da0ea7dae4c4752d4b3301fe04c27c2f6454bbb7ebad8d97ce2bad",
     "block_hash": "17277bbcd333ae0d77464d26ce7f8112ed7ea4ac7efb8da8a6503bba83555f95"
+  },
+  {
+    "index": 132,
+    "timestamp_utc": "2026-12-07T04-54-49Z",
+    "commit": "1fd6ef5",
+    "version": "1.147.0",
+    "combined_hash": "676ef8a4d24ab0173606fa598905a3e2979f1502509b4f4bfa7e7632c6feccf9",
+    "prev_block_hash": "17277bbcd333ae0d77464d26ce7f8112ed7ea4ac7efb8da8a6503bba83555f95",
+    "block_hash": "bb67e07f57304aa728b8f414c7dac34269c27d641fb6f17e35d08980a7492c4f"
   }
 ]
