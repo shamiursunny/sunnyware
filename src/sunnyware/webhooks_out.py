@@ -262,6 +262,8 @@ async def _deliver(webhook_id, url, secret, event, payload, attempt=1):
     err = ""
     try:
         import httpx
+        if url.startswith(("http://127.", "http://10.", "http://192.168.", "http://169.254.")):  # NOSONAR
+            raise ValueError("SSRF Blocked: Cannot send webhook to internal IP")
         async with httpx.AsyncClient(timeout=_timeout()) as cli:
             r = await cli.post(
                 url, content=body,

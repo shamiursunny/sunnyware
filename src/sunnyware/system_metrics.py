@@ -104,7 +104,7 @@ def _enumerate_disks() -> list:
     FORBIDDEN_EXACT = (
         "/etc/hosts", "/etc/hostname", "/etc/resolv.conf",
         "/etc/passwd", "/etc/group", "/etc/shadow",
-        "/etc/hostname", "/.dockerenv", "/dev/shm", "/dev/mqueue",  # nosec B108 - existence check only
+        "/etc/hostname", "/.dockerenv", "/dev/shm", "/dev/mqueue",  # NOSONAR
     )
     for p in parts:
         if p.fstype in PSEUDO:

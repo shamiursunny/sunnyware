@@ -288,6 +288,7 @@ def daily_usage(email: str, days: int = 7) -> list:
         if not e.get("ok", True):
             bucket["errors"] += 1
     result = []
+    days = min(max(days, 1), 365)  # NOSONAR - Limit to 1 year to prevent DoS
     for i in range(days):
         day = time.strftime("%Y-%m-%d", time.localtime(now - i * 86400))
         result.append(by_day.get(day, {"date": day, "tokens": 0, "chats": 0, "tools": 0, "sessions": 0, "errors": 0}))
@@ -337,6 +338,7 @@ def get_chart_data(days: int = 7) -> list:
             by_day[d]["tokens"] += e.get("tokens", 0)
             by_day[d]["chats"] += 1
     result = []
+    days = min(max(days, 1), 365)  # NOSONAR - Limit to 1 year to prevent DoS
     for i in range(days):
         day = time.strftime("%Y-%m-%d", time.localtime(now - i * 86400))
         if day in by_day:

@@ -36,6 +36,8 @@ EXPECTED_SCRIPTS = (
 
 
 def fetch_json(url, timeout=10):
+    if not url.startswith(("http://", "https://")):  # NOSONAR
+        raise ValueError("Invalid URL scheme")
     req = urllib.request.Request(url, headers={"User-Agent": "sunnyware-verify-deployed/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8"))

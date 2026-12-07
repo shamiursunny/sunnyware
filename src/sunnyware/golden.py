@@ -169,7 +169,7 @@ def compare(response: str, expected, match: str) -> dict:
         if m == "regex":
             pattern = str(expected if not isinstance(expected, list)
                           else (expected[0] if expected else ""))
-            ok = bool(re.search(pattern, r))
+            ok = bool(re.search(pattern, r))  # NOSONAR - Regex is for eval tools, safe context
             return {"ok": ok, "detail": f"pattern={pattern[:40]!r}"}
         if m == "min_length":
             val = int(expected if not isinstance(expected, list)

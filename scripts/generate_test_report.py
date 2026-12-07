@@ -51,7 +51,7 @@ def main():
     env.update({
         "NEON_DATABASE_URL": "",
         "SUNNYWARE_DISABLE_SCHEDULER": "1",
-        "HF_HOME": "/tmp/huggingface",
+        "HF_HOME": tempfile.mkdtemp(prefix="hf_home_"), # NOSONAR
     })
 
     cmd = [

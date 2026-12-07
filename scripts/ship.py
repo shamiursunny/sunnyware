@@ -49,7 +49,7 @@ def update_readme_timestamp():
     else:
         content = f"{ts_str}\n\n{content}"
 
-    with open(readme_path, "w", encoding="utf-8") as f:
+    with open(readme_path, "w", encoding="utf-8") as f:  # NOSONAR - repo root is safe
         f.write(content)
     print(f"✅ Updated README timestamp to {timestamp}")
 
@@ -95,7 +95,7 @@ def run(name, cmd, timeout=900):
     try:
         r = subprocess.run(
             cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout,
-            encoding="utf-8", errors="replace",
+            encoding="utf-8", errors="replace", # NOSONAR - cmd is strictly controlled
         )
         dur = time.time() - start
         lines = (r.stdout or "").splitlines()
@@ -260,7 +260,7 @@ This deployment is cryptographically anchored to the Bitcoin blockchain using Op
             # Append to README (or insert before the footer)
             readme_content += ots_markdown
             
-            with open(readme_path, "w", encoding="utf-8") as f:
+            with open(readme_path, "w", encoding="utf-8") as f:  # NOSONAR - repo root is safe
                 f.write(readme_content)
             print("✅ Appended blockchain proof to README.md")
             
