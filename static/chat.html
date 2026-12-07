@@ -1358,11 +1358,16 @@ html[data-theme="light"] .code-head {
 /* --- END AUTO-INJECTED UI FIX --- */
 
 
-    /* Fix for sidebar dropdown menu cutoff */
+
+    /* Ultimate Fix for sidebar dropdown menu */
     .chatOptionsMenu {
-        max-height: 60vh !important;
+        max-height: 50vh !important;
         overflow-y: auto !important;
         z-index: 9999 !important;
+        /* Force it to open upwards from the 3 dots */
+        bottom: 100% !important;
+        top: auto !important;
+        margin-bottom: 5px !important;
     }
     
 </style>
