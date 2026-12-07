@@ -136,7 +136,7 @@ def update_rpm_limit(key_id: str, rpm_limit: int) -> bool:
     if key_id not in keys:
         return False
     keys[key_id]["rpm_limit"] = max(0, rpm_limit)
-    _save(KEYS_FILE, keys)
+    _save(keys)
     return True
 
 
@@ -146,7 +146,7 @@ def update_rate_limit(key_id: str, rate_limit: int) -> bool:
     if key_id not in keys:
         return False
     keys[key_id]["rate_limit_per_min"] = max(1, rate_limit)
-    _save(KEYS_FILE, keys)
+    _save(keys)
     return True
 
 
