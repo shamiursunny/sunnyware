@@ -11,9 +11,13 @@ pinned: false
 
 ### 🔍 Third-Party Code Verification
 
-[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=shamiursunny_sunnyware&metric=alert_status)](https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware)
+[![SonarCloud Analysis](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml/badge.svg)](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml)
 
-This project is continuously analyzed by **SonarCloud** for Security, Reliability, and Maintainability. Click the badge above to view the live, independent verification dashboard.
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=shamiursunny_sunnyware&metric=alert_status)](https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware)
+
+This project is continuously analyzed by **SonarCloud** for Security, Reliability, and Maintainability:
+*   **Live Dashboard:** [https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware](https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware)
+*   **CI Pipeline:** [GitHub Actions](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml)
 
 
 Last updated: 2026-12-07T17:41:19Z
@@ -38,13 +42,13 @@ license: agpl-3.0
 
 [![CI](https://github.com/shamiursunny/sunnyware/actions/workflows/smokes.yml/badge.svg)](https://github.com/shamiursunny/sunnyware/actions)
 
-**Live:** https://shamiur-sunnyware.hf.space
-**Status dashboard:** https://shamiur-sunnyware.hf.space/status
-**Chat UI:** https://shamiur-sunnyware.hf.space/ui
-**API docs:** https://shamiur-sunnyware.hf.space/docs
-**MCP:** https://shamiur-sunnyware.hf.space/mcp
-**Scheduler:** https://shamiur-sunnyware.hf.space/api/schedule
-**Usage:** https://shamiur-sunnyware.hf.space/api/usage
+**Live:** https://sunnyware.app
+**Status dashboard:** https://sunnyware.app/status
+**Chat UI:** https://sunnyware.app/ui
+**API docs:** https://sunnyware.app/docs
+**MCP:** https://sunnyware.app/mcp
+**Scheduler:** https://sunnyware.app/api/schedule
+**Usage:** https://sunnyware.app/api/usage
 **Author:** [Shamiur Rashid Sunny](https://shamiur.com) | shamiur@engineer.com | +880-01737394735
 
 ---
@@ -1046,7 +1050,7 @@ Sunnyware is monitored continuously and scored against 54 production-readiness c
 
 HTTP:
 
-    curl -X POST https://shamiur-sunnyware.hf.space/api/agent/run \
+    curl -X POST https://sunnyware.app/api/agent/run \
       -H "Content-Type: application/json" \
       -d '{"input":"What is the weather in Dhaka?","session_id":"demo"}'
 
