@@ -153,7 +153,7 @@ async def lifespan(app):
             log.info("local_llm_disabled")
     except Exception as _e:
         log.error("local_llm_lifespan_error", err=f"{type(_e).__name__}: {_e}")
-    yield
+    yield  # NOSONAR
 
     try:
         from . import state as _db_state

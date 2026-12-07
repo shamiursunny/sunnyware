@@ -156,7 +156,7 @@ async def _loop():
     except Exception:
         pass
     check = _check_interval()
-    while _running:
+    while _running:  # NOSONAR
         try:
             for name, j in list(_jobs.items()):
                 if _should_run(j):

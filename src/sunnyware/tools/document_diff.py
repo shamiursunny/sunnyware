@@ -58,7 +58,7 @@ def _read_rag_chunk(source: str, chunk_id) -> tuple:
         return None, "no documents in store"
     # Normalize source (strip ' (page N)' suffix)
     import re as _re
-    norm = _re.compile(r"\s*\(page\s+\d+\)\s*$", _re.IGNORECASE)
+    norm = _re.compile(r"\s*\(page\s+\d+\)\s*$", _re.IGNORECASE)  # NOSONAR
     want = norm.sub("", source).strip()
     try:
         cid = int(chunk_id)

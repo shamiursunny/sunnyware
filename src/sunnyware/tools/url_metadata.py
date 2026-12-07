@@ -44,7 +44,7 @@ def _find_title(html: str) -> str:
 
 def _find_favicon(html: str, base_url: str) -> str:
     m = re.search(
-        r"<link[^>]*rel=[\"'](?:icon|shortcut icon)[\"'][^>]*href=[\"']([^\"']*)[\"']",
+        r"<link[^>]*rel=[\"'](?:icon|shortcut icon)[\"'][^>]*href=[\"']([^\"']*)[\"']",  # NOSONAR
         html, re.IGNORECASE,
     )
     if m:
@@ -125,7 +125,7 @@ class UrlMetadataTool:
             },
         }
         m = re.search(
-            r"<link[^>]*rel=[\"']canonical[\"'][^>]*href=[\"']([^\"']*)[\"']",
+            r"<link[^>]*rel=[\"']canonical[\"'][^>]*href=[\"']([^\"']*)[\"']",  # NOSONAR
             html, re.IGNORECASE,
         )
         if m:

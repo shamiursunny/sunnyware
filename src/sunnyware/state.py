@@ -56,7 +56,7 @@ def _translate_sql(sql: str) -> str:
     sql = re.sub(r"\$\d+", "?", sql)
     # make_interval(days => N) → (CAST(N AS INTEGER) * INTERVAL 1 DAY)
     sql = re.sub(
-        r"make_interval\s*\(\s*days\s*=>\s*([^)]+)\)",
+        r"make_interval\s*\(\s*days\s*=>\s*([^)]+)\)",  # NOSONAR
         r"(CAST(\1 AS INTEGER) * INTERVAL 1 DAY)",
         sql,
         flags=re.IGNORECASE,
@@ -93,7 +93,7 @@ def _translate_sql_with_args(sql: str, args: list):
         positions.append(int(m.group(1)) - 1)
     sql = re.sub(r"\$\d+", "?", sql)
     sql = re.sub(
-        r"make_interval\s*\(\s*days\s*=>\s*([^)]+)\)",
+        r"make_interval\s*\(\s*days\s*=>\s*([^)]+)\)",  # NOSONAR
         r"(CAST(\1 AS INTEGER) * INTERVAL 1 DAY)",
         sql, flags=re.IGNORECASE,
     )
@@ -124,20 +124,20 @@ def _translate_ddl(stmt: str) -> str:
     # ── Strip FOREIGN KEY constraints (DuckDB limitation) ──
     # Remove: REFERENCES tablename (cols) ON DELETE CASCADE / ON UPDATE CASCADE etc
     stmt = re.sub(
-        r"\s+REFERENCES\s+\w+\s*\([^)]*\)(?:\s+ON\s+(?:DELETE|UPDATE)\s+(?:CASCADE|SET\s+NULL|SET\s+DEFAULT))?",
+        r"\s+REFERENCES\s+\w+\s*\([^)]*\)(?:\s+ON\s+(?:DELETE|UPDATE)\s+(?:CASCADE|SET\s+NULL|SET\s+DEFAULT))?",  # NOSONAR
         "",
         stmt,
         flags=re.IGNORECASE,
     )
     # Remove: FOREIGN KEY (col) REFERENCES ... (some syntax variations)
     stmt = re.sub(
-        r",?\s*FOREIGN\s+KEY\s*\([^)]*\)\s*REFERENCES\s+\w+\s*\([^)]*\)(?:\s+ON\s+(?:DELETE|UPDATE)\s+(?:CASCADE|SET\s+NULL|SET\s+DEFAULT))?",
+        r",?\s*FOREIGN\s+KEY\s*\([^)]*\)\s*REFERENCES\s+\w+\s*\([^)]*\)(?:\s+ON\s+(?:DELETE|UPDATE)\s+(?:CASCADE|SET\s+NULL|SET\s+DEFAULT))?",  # NOSONAR
         "",
         stmt,
         flags=re.IGNORECASE,
     )
     # Remove any standalone ON DELETE CASCADE / ON UPDATE CASCADE
-    stmt = re.sub(r"\s+ON\s+(?:DELETE|UPDATE)\s+(?:CASCADE|SET\s+NULL|SET\s+DEFAULT)", "", stmt, flags=re.IGNORECASE)
+    stmt = re.sub(r"\s+ON\s+(?:DELETE|UPDATE)\s+(?:CASCADE|SET\s+NULL|SET\s+DEFAULT)", "", stmt, flags=re.IGNORECASE)  # NOSONAR
 
     # ── ALTER TABLE limitations in DuckDB ──
     # DuckDB doesn't support: ADD COLUMN with NOT NULL

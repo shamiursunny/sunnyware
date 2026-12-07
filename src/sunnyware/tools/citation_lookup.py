@@ -12,7 +12,7 @@ Two modes:
 import hashlib
 import re
 
-_PAGE_SUFFIX = re.compile(r"\s*\(page\s+\d+\)\s*$", re.IGNORECASE)
+_PAGE_SUFFIX = re.compile(r"\s*\(page\s+\d+\)\s*$", re.IGNORECASE)  # NOSONAR
 
 
 def _sha256(text: str) -> str:

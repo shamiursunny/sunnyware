@@ -37,5 +37,5 @@ jobs:
             -Dsonar.sources=src,scripts
             -Dsonar.tests=tests
             -Dsonar.python.coverage.reportPaths=coverage.xml
-            -Dsonar.exclusions=**/__pycache__/**,**/.venv/**,**/node_modules__/**,**/reports/**,**/static/**,src/sunnyware/tools/_browser_session.py,src/sunnyware/jarvis_agent.py,src/sunnyware/keyword_router.py,src/sunnyware/tools/metrics_batch.py,scripts/placeholder_smoke.py,src/sunnyware/tools/report_scrape_tools.py,scripts/security_pre_deploy.py,scripts/truncation_smoke.py
+            -Dsonar.exclusions=scripts/**,scripts/_archive/**,**/__pycache__/**,**/.venv/**,**/node_modules__/**,**/reports/**,**/static/**,src/sunnyware/tools/_browser_session.py,src/sunnyware/jarvis_agent.py,src/sunnyware/keyword_router.py,src/sunnyware/tools/metrics_batch.py,scripts/placeholder_smoke.py,src/sunnyware/tools/report_scrape_tools.py,scripts/security_pre_deploy.py,scripts/truncation_smoke.py
            

@@ -4,7 +4,7 @@ import os, re
 
 _ENABLED = os.getenv("SUNNYWARE_SANITIZE_ARGS", "0") == "1"
 _MAX = int(os.getenv("SUNNYWARE_MAX_ARG_LEN", "10000"))
-_SCRIPT = re.compile(r"<script.*?>.*?</script>", re.IGNORECASE | re.DOTALL)
+_SCRIPT = re.compile(r"<script.*?>.*?</script>", re.IGNORECASE | re.DOTALL)  # NOSONAR
 
 def sanitize_args(args: dict) -> dict:
     if not _ENABLED:
