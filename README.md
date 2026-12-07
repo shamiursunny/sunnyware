@@ -8,6 +8,14 @@ sdk_version: 6.19.0
 app_file: app.py
 pinned: false
 ---
+
+### 🔍 Third-Party Code Verification
+
+[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=shamiursunny_sunnyware&metric=alert_status)](https://sonarcloud.io/project/overview?id=shamiursunny_sunnyware)
+
+This project is continuously analyzed by **SonarCloud** for Security, Reliability, and Maintainability. Click the badge above to view the live, independent verification dashboard.
+
+
 Last updated: 2026-12-07T17:41:19Z
 
 ---
