@@ -9,3 +9,4 @@ __author_phone__ = "+880-01737394735"
 __author_url__ = "https://shamiur.com"
 __copyright__ = "Copyright (c) 2026 Shamiur Rashid Sunny"
 __license__ = "AGPL-3.0-only"
+# Trigger SonarCloud rescan
