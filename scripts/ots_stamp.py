@@ -4,7 +4,7 @@ import os
 import sys
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
-from datetime import datetime
+from datetime import datetime, timezone
 
 try:
     from opentimestamps.calendar import RemoteCalendar
@@ -28,7 +28,7 @@ def main():
     except Exception:
         pass
 
-    timestamp = datetime.now(datetime.timezone.utc).isoformat()
+    timestamp = datetime.now(timezone.utc).isoformat()
     with open(snapshot_file, "w") as f:
         f.write(f"Commit: {commit}\nTimestamp: {timestamp}\n")
     print(f"📄 Created snapshot: {snapshot_file}")
