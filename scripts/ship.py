@@ -253,9 +253,10 @@ def main():
             ots_markdown = f"""
 ### ⛓️ Verifiable Blockchain Integrity
 This deployment is cryptographically anchored to the Bitcoin blockchain using OpenTimestamps.
-*   **Latest Proof File:** [Download .ots file](proofs/ots_snapshot.txt.ots)
+*   **Original Snapshot File:** [Download ots_snapshot.txt](proofs/ots_snapshot.txt)
+*   **Blockchain Receipt:** [Download ots_snapshot.txt.ots](proofs/ots_snapshot.txt.ots)
 *   **Snapshot SHA-256:** `{hex_hash}`
-*   **How to Verify:** Drag and drop the `.ots` file into [OpenTimestamps.org](https://opentimestamps.org/).
+*   **How to Verify:** Download both files above, then drag and drop **both** into [OpenTimestamps.org](https://opentimestamps.org/).
 """
             # Append to README (or insert before the footer)
             readme_content += ots_markdown
