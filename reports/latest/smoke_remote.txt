@@ -1,10 +1,10 @@
 
 --- 1. Local git HEAD ---
-  OK  HEAD: e0351b288aed
+  OK  HEAD: 2f08438ea374
 
 --- 2. HF Space status ---
   OK  Stage: RUNNING
-  WARN SHA mismatch (HF rebuild in progress): remote=2e301fa7db18 local=e0351b288aed
+  WARN SHA mismatch (HF rebuild in progress): remote=ac150066c736 local=2f08438ea374
 
 --- 3. API endpoints ---
   OK  GET /ui -> 200
