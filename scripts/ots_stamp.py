@@ -28,7 +28,7 @@ def main():
     except Exception:
         pass
 
-    timestamp = datetime.utcnow().isoformat()
+    timestamp = datetime.now(datetime.timezone.utc).isoformat()
     with open(snapshot_file, "w") as f:
         f.write(f"Commit: {commit}\nTimestamp: {timestamp}\n")
     print(f"📄 Created snapshot: {snapshot_file}")

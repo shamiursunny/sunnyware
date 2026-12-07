@@ -169,7 +169,7 @@ class PdfReportTool:
             return {"error": f"too many pages (max {_MAX_PAGES})"}
 
         report_title = (args.get("title") or "").strip()
-        meta = datetime.utcnow().strftime("Generated %Y-%m-%d %H:%M UTC")
+        meta = datetime.now(datetime.timezone.utc).strftime("Generated %Y-%m-%d %H:%M UTC")
         if report_title:
             meta = f"{report_title}  |  {meta}"
 

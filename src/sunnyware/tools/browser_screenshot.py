@@ -81,7 +81,7 @@ class BrowserScreenshotTool:
 
         name = (args.get("filename") or "").strip()
         if not name:
-            ts = datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+            ts = datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
             name = f"screenshot-{ts}.png"
         name = "".join(c if (c.isalnum() or c in "._-") else "_" for c in name)
         if not name.lower().endswith(".png"):
@@ -117,7 +117,7 @@ class BrowserScreenshotTool:
                 return {"error": f"screenshot failed: {type(original_error).__name__}; external API returned empty image"}
         except Exception as e:
             return {"error": f"screenshot failed: {type(original_error).__name__}; fallback: {e}"}
-        ts = datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+        ts = datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
         name = f"screenshot-{ts}.png"
         root = _workspace_root()
         try:

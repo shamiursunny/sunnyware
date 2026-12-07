@@ -86,7 +86,7 @@ class WorkspaceSnapshotTool:
 
         name = (args.get("name") or "").strip()
         if not name:
-            ts = datetime.utcnow().strftime("%Y%m%d-%H%M%S")
+            ts = datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H%M%S")
             name = f"snapshot-{ts}.zip"
         # Sanitize
         name = "".join(c if (c.isalnum() or c in "._-") else "_" for c in name)
