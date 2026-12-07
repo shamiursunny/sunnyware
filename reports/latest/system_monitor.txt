@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-07T23:37:28
-Elapsed: 14.76s
+Started: 2026-12-08T00:04:52
+Elapsed: 13.8s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1072 lines (min 10)
+  [PASS] README.md has reasonable size  --  1111 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,10 +30,10 @@ Elapsed: 14.76s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [FAIL] Git working tree clean  --  2 pending changes
-      changes: [' D scripts/fix_ots_timezone.py', '?? scripts/_archive/fix_ots_timezone.py']
+  [FAIL] Git working tree clean  --  5 pending changes
+      changes: ['?? scripts/_archive/add_sonar_badge.py', '?? scripts/_archive/fix_readme_badge_and_website.py', '?? scripts/_archive/f
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  1b07447e fix(ots): correct timezone import in ots_stamp.py
+  [PASS] Latest commit  --  2c0a8410 fix(ship): update OTS template to link both files
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -112,7 +112,7 @@ Elapsed: 14.76s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  209 files, 0 errors
+  [PASS] Python syntax: scripts  --  214 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -144,7 +144,7 @@ Elapsed: 14.76s
 
   [MEDIUM]
     - git: Git working tree clean
-      2 pending changes
+      5 pending changes
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -175,8 +175,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T17:37:26.460514Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T17:37:26.460514Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T17:37:26.464202Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T17:37:26.464202Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T17:37:26.464202Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T18:04:50.698646Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T18:04:50.698646Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T18:04:50.698646Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T18:04:50.714269Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T18:04:50.714269Z"}

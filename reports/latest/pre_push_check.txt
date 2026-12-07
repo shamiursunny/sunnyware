@@ -85,10 +85,13 @@
  4. Git working-tree check
 ======================================================================
   changes:
-     D scripts/fix_ots_timezone.py
      M src/sunnyware/__init__.py
-    ?? scripts/_archive/fix_ots_timezone.py
-  [PASS] 3 change(s), no secrets or junk detected
+    ?? scripts/_archive/add_sonar_badge.py
+    ?? scripts/_archive/fix_readme_badge_and_website.py
+    ?? scripts/_archive/fix_readme_final.py
+    ?? scripts/_archive/fix_ship_ots_template.py
+    ?? scripts/fix_ots_readme_links.py
+  [PASS] 6 change(s), no secrets or junk detected
 
 ======================================================================
  5. Live HF Space health (soft check)
