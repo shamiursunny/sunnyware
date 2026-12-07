@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-07T12:14:59
-Elapsed: 14.38s
+Started: 2026-12-07T12:27:35
+Elapsed: 24.67s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1042 lines (min 10)
+  [PASS] README.md has reasonable size  --  1045 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,9 +30,9 @@ Elapsed: 14.38s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [PASS] Git working tree clean  --  clean
+  [WARN] Git status checkable  --  TimeoutExpired: Command '['git', 'status', '--porcelain']' timed out after 10 seconds
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  d7c1c702 chore: archive final sonar inspection scripts
+  [PASS] Latest commit  --  3f29a261 chore: archive final 2 issue script
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -111,7 +111,7 @@ Elapsed: 14.38s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  193 files, 0 errors
+  [PASS] Python syntax: scripts  --  194 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -127,15 +127,15 @@ Elapsed: 14.38s
   [PASS] No obvious broken JS string literals  --  0 potential breaks
 
 ========================================================================
- SCORE: 100.0 / 100
+ SCORE: 99.8 / 100
  GRADE: A+ (production-ready)
 ========================================================================
   critical   70/70  (100.0%)
   high       100/100  (100.0%)
-  medium     39/39  (100.0%)
-  low        15/15  (100.0%)
+  medium     36/36  (100.0%)
+  low        15.5/16  (96.9%)
 
-  Checks: 55 pass, 0 fail, 0 warn, 0 skip
+  Checks: 54 pass, 0 fail, 1 warn, 0 skip
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -166,8 +166,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T06:14:57.335079Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T06:14:57.335079Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T06:14:57.350704Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T06:14:57.350704Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T06:14:57.350704Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-07T06:27:22.429254Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-07T06:27:22.429254Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-07T06:27:22.444876Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-07T06:27:22.444876Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-07T06:27:22.444876Z"}
