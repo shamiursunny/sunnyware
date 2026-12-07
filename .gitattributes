@@ -1,1 +1,5 @@
 reports/latest/*.txt -text
+
+# Prevent Git from changing line endings on OTS proof files
+proofs/ots_snapshot.txt -text
+proofs/ots_snapshot.txt.ots binary

@@ -29,7 +29,7 @@ def main():
         pass
 
     timestamp = datetime.now(timezone.utc).isoformat()
-    with open(snapshot_file, "w") as f:
+    with open(snapshot_file, "w", newline="\n") as f:
         f.write(f"Commit: {commit}\nTimestamp: {timestamp}\n")
     print(f"📄 Created snapshot: {snapshot_file}")
 
