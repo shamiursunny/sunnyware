@@ -1370,6 +1370,21 @@ html[data-theme="light"] .code-head {
         margin-bottom: 5px !important;
     }
     
+
+    /* Permanent Fix for #chatOptionsMenu opening upwards */
+    #chatOptionsMenu {
+        bottom: 100% !important;
+        top: auto !important;
+        margin-bottom: 5px !important;
+        max-height: 55vh !important;
+        overflow-y: auto !important;
+        z-index: 9999 !important;
+        display: none;
+    }
+    #chatOptionsMenu.open {
+        display: block !important;
+    }
+    
 </style>
 
 
