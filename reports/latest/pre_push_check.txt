@@ -85,9 +85,9 @@
  4. Git working-tree check
 ======================================================================
   changes:
-     D scripts/fix_all_remaining_issues.py
+     D scripts/fix_ots_timezone.py
      M src/sunnyware/__init__.py
-    ?? scripts/_archive/fix_all_remaining_issues.py
+    ?? scripts/_archive/fix_ots_timezone.py
   [PASS] 3 change(s), no secrets or junk detected
 
 ======================================================================
