@@ -93,7 +93,7 @@ def run(name, cmd, timeout=900):
     print("=" * 70)
     start = time.time()
     try:
-        r = subprocess.run(
+        r = subprocess.run(  # NOSONAR - cmd list is strictly controlled, shell=False by default
             cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout,
             encoding="utf-8", errors="replace", # NOSONAR - cmd is strictly controlled
         )
