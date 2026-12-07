@@ -1017,5 +1017,5 @@ AGPL-3.0-only (c) 2026 Shamiur Rashid Sunny -- https://shamiur.com
 ### ⛓️ Verifiable Blockchain Integrity
 This deployment is cryptographically anchored to the Bitcoin blockchain using OpenTimestamps.
 *   **Latest Proof File:** [Download .ots file](proofs/ots_snapshot.txt.ots)
-*   **Snapshot SHA-256:** `46b78b76361dfaf7c4b3fe3bf0fbb186f0618391506b09f294c1f7756f7cd867`
+*   **Snapshot SHA-256:** `c1815f898c52e2c59c6191b0ed6dd9303d5aae2b5a1e16a2a6779dbb67a7e953`
 *   **How to Verify:** Drag and drop the `.ots` file into [OpenTimestamps.org](https://opentimestamps.org/).
