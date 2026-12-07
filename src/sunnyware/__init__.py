@@ -15,3 +15,4 @@ __license__ = "AGPL-3.0-only"
 # Trigger Sonar rescan
 # Trigger Sonar rescan
 # Trigger Sonar rescan
+# Trigger Sonar rescan
