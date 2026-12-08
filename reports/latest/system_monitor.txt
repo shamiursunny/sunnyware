@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-08T22:55:12
-Elapsed: 67.98s
+Started: 2026-12-08T23:07:17
+Elapsed: 13.13s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1123 lines (min 10)
+  [PASS] README.md has reasonable size  --  1126 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -31,9 +31,9 @@ Elapsed: 67.98s
  GIT
 ------------------------------------------------------------------------
   [FAIL] Git working tree clean  --  2 pending changes
-      changes: ['?? scripts/_archive/fix_security_md.py', '?? scripts/_archive/patch_ship_security_update.py']
+      changes: [' M proofs/ots_snapshot.txt', '?? scripts/_archive/fix_ots_encoding_bug.py']
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  9001cc95 ci: auto-update SECURITY.md during ship.py pipeline
+  [PASS] Latest commit  --  cf3c7bb4 fix: force utf-8 encoding for subprocess output in ship.py
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -112,7 +112,7 @@ Elapsed: 67.98s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  217 files, 0 errors
+  [PASS] Python syntax: scripts  --  218 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -175,8 +175,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-08T16:55:10.294748Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-08T16:55:10.294748Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-08T16:55:10.310365Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-08T16:55:10.325996Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-08T16:55:10.325996Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-08T17:07:15.943948Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-08T17:07:15.943948Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-08T17:07:15.959574Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-08T17:07:15.959574Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-08T17:07:15.959574Z"}

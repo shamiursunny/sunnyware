@@ -85,9 +85,9 @@
  4. Git working-tree check
 ======================================================================
   changes:
+     M proofs/ots_snapshot.txt
      M src/sunnyware/__init__.py
-    ?? scripts/_archive/fix_security_md.py
-    ?? scripts/_archive/patch_ship_security_update.py
+    ?? scripts/_archive/fix_ots_encoding_bug.py
   [PASS] 3 change(s), no secrets or junk detected
 
 ======================================================================
