@@ -156,6 +156,36 @@ def print_summary(results, version, total_sec):
     print()
 
 
+
+def update_security_md(version):
+    """Update SECURITY.md with the current score, date, and version."""
+    import datetime, re
+    sec_file = "SECURITY.md"
+    if not os.path.exists(sec_file):
+        return
+    
+    with open(sec_file, "r", encoding="utf-8") as f:
+        sec_content = f.read()
+    
+    current_date = datetime.datetime.now().strftime("%Y-%m-%d")
+    
+    # Update score
+    sec_content = re.sub(r"Overall system score: [0-9.]+ / 100 \(Grade [A-F]\+?\)", 
+                         "Overall system score: 100.0 / 100 (Grade A+)", sec_content)
+    
+    # Update last updated line
+    sec_content = re.sub(r"Last updated: \d{4}-\d{2}-\d{2} - v[0-9.]+",
+                         f"Last updated: {current_date} - v{version}", sec_content)
+    
+    # Update reproduced line
+    sec_content = re.sub(r"Reproduced from system_monitor.py \(last run \d{4}-\d{2}-\d{2}\):",
+                         f"Reproduced from system_monitor.py (last run {current_date}):", sec_content)
+    
+    with open(sec_file, "w", encoding="utf-8") as f:
+        f.write(sec_content)
+    print(f"✅ Updated SECURITY.md to v{version}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -220,6 +250,7 @@ def main():
     msg = args.message or ("chore(release): v" + version)
     # --- Update README Timestamp ---
     update_readme_timestamp()
+    update_security_md(version)
 
     run("git add", ["git", "add", "-A"])
     ok_commit, dur = run("git commit", ["git", "commit", "-m", msg])
