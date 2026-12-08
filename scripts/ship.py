@@ -263,7 +263,7 @@ def main():
     
     import subprocess
     # Run the stamping script and capture output to get the hash
-    stamp_result = subprocess.run([sys.executable, "scripts/ots_stamp.py"], capture_output=True, text=True)
+    stamp_result = subprocess.run([sys.executable, "scripts/ots_stamp.py"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     print(stamp_result.stdout)
     
     if stamp_result.returncode != 0:
