@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-08T23:07:17
-Elapsed: 13.13s
+Started: 2026-12-08T23:20:23
+Elapsed: 13.26s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1126 lines (min 10)
+  [PASS] README.md has reasonable size  --  1147 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,10 +30,10 @@ Elapsed: 13.13s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [FAIL] Git working tree clean  --  2 pending changes
-      changes: [' M proofs/ots_snapshot.txt', '?? scripts/_archive/fix_ots_encoding_bug.py']
+  [FAIL] Git working tree clean  --  1 pending changes
+      changes: ['?? scripts/_archive/add_paddle_readme.py']
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  cf3c7bb4 fix: force utf-8 encoding for subprocess output in ship.py
+  [PASS] Latest commit  --  fa356e08 docs: add Paddle payment integration details to README
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -112,7 +112,7 @@ Elapsed: 13.13s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  218 files, 0 errors
+  [PASS] Python syntax: scripts  --  219 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -144,7 +144,7 @@ Elapsed: 13.13s
 
   [MEDIUM]
     - git: Git working tree clean
-      2 pending changes
+      1 pending changes
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -175,8 +175,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-08T17:07:15.943948Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-08T17:07:15.943948Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-08T17:07:15.959574Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-08T17:07:15.959574Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-08T17:07:15.959574Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-08T17:20:22.000452Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-08T17:20:22.000452Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-08T17:20:22.016073Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-08T17:20:22.016073Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-08T17:20:22.016073Z"}
