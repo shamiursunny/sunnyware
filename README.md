@@ -34,6 +34,24 @@ Sunnyware is publicly accessible at **`sunnyware.app`** — a custom domain secu
 
 ---
 
+### 💳 Payment & Subscription Infrastructure (Paddle)
+
+Sunnyware includes a fully integrated, production-ready payment and subscription system powered by **Paddle**. We chose Paddle to ensure maximum security, compliance, and trust for our users.
+
+**Key Security & Trust Features:**
+*   **PCI DSS Compliance:** All payment processing is securely handled by Paddle. Our servers never store, process, or transmit raw credit card data.
+*   **Secure Webhooks:** Payment events are verified using HMAC-SHA256 signatures (`PADDLE_WEBHOOK_SECRET`) to ensure they are authentic and tamper-proof.
+*   **Automated Invoicing:** Users can instantly download PDF invoices generated dynamically via our secure backend.
+*   **2FA-Protected Billing:** The admin billing dashboard and invoice downloads are protected by Two-Factor Authentication (2FA) to prevent unauthorized access.
+*   **Subscription Tiers:** Supports Free, Pro, and Enterprise tiers with automated overage tracking and limits.
+
+**Architecture:**
+*   `src/sunnyware/paddle_client.py`: Handles secure API communication with Paddle.
+*   `src/sunnyware/routes/paddle_webhook.py`: Listens for and verifies secure webhook events.
+*   `src/sunnyware/invoice_pdf.py`: Generates compliant, downloadable PDF invoices.
+
+---
+
 ### 🔍 Third-Party Code Verification
 
 [![SonarCloud Analysis](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml/badge.svg)](https://github.com/shamiursunny/sunnyware/actions/workflows/sonarcloud.yml)
