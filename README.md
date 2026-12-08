@@ -1125,5 +1125,5 @@ AGPL-3.0-only (c) 2026 Shamiur Rashid Sunny -- https://shamiur.com
 This deployment is cryptographically anchored to the Bitcoin blockchain using OpenTimestamps.
 *   **Original Snapshot File:** [Download ots_snapshot.txt](proofs/ots_snapshot.txt)
 *   **Blockchain Receipt:** [Download ots_snapshot.txt.ots](proofs/ots_snapshot.txt.ots)
-*   **Snapshot SHA-256:** `19551f087941cd99e818f6c146c10e091ef024b027aad568f27ec6f9a3e8529a`
+*   **Snapshot SHA-256:** `0ca0601439a5c25febdda211b5d669cbb28e4e2a14b8f2551bdfb4900b995dc4`
 *   **How to Verify:** Download both files above, then drag and drop **both** into [OpenTimestamps.org](https://opentimestamps.org/).
