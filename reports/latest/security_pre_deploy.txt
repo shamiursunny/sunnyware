@@ -13,11 +13,12 @@
 
 [4] Dependency CVE scan (pip-audit)
         [skip] pillow: gradio requires pillow<13.0 â€” CVE fix blocked upstream
-  [PASS] No known CVEs in requirements-ci.txt
+  [WARN] 1 package(s) with no-fix-available CVEs (accepted)
+        orjson 3.13.0 â€” 4 CVE(s), no fix yet
 
 [5] Bandit static analysis
   [WARN] 1 MEDIUM severity issue(s)
 
-=== Summary: 5 pass, 2 warn, 0 fail, 0 skip ===
+=== Summary: 4 pass, 3 warn, 0 fail, 0 skip ===
 
 --- STDERR ---

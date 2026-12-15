@@ -8,13 +8,13 @@
 # Sunnyware System Monitor
 ########################################################################
 
-Started: 2026-12-08T23:28:04
-Elapsed: 13.3s
+Started: 2026-12-15T14:26:07
+Elapsed: 48.01s
 
 ------------------------------------------------------------------------
  DOCS
 ------------------------------------------------------------------------
-  [PASS] README.md has reasonable size  --  1150 lines (min 10)
+  [PASS] README.md has reasonable size  --  1153 lines (min 10)
   [PASS] WORKFLOW.md has reasonable size  --  11 lines (min 10)
   [PASS] HANDSOFF.md has reasonable size  --  16 lines (min 10)
   [PASS] AGENTS.md has reasonable size  --  203 lines (min 10)
@@ -30,9 +30,10 @@ Elapsed: 13.3s
 ------------------------------------------------------------------------
  GIT
 ------------------------------------------------------------------------
-  [PASS] Git working tree clean  --  clean
+  [FAIL] Git working tree clean  --  1 pending changes
+      changes: ['?? scripts/_archive/patch_ship_cloudflare.py']
   [PASS] No unpushed commits to GitHub  --  0 unpushed
-  [PASS] Latest commit  --  de96c869 chore: add blockchain OTS proof and update README
+  [PASS] Latest commit  --  fb4f3786 ci: add Cloudflare Worker deploy step to ship.py (v2, correct indent)
 
 ------------------------------------------------------------------------
  HYGIENE
@@ -111,7 +112,7 @@ Elapsed: 13.3s
  SYNTAX
 ------------------------------------------------------------------------
   [PASS] Python syntax: src  --  258 files, 0 errors
-  [PASS] Python syntax: scripts  --  219 files, 0 errors
+  [PASS] Python syntax: scripts  --  222 files, 0 errors
 
 ------------------------------------------------------------------------
  TOOLS
@@ -127,15 +128,23 @@ Elapsed: 13.3s
   [PASS] No obvious broken JS string literals  --  0 potential breaks
 
 ========================================================================
- SCORE: 100.0 / 100
+ SCORE: 98.7 / 100
  GRADE: A+ (production-ready)
 ========================================================================
   critical   70/70  (100.0%)
   high       100/100  (100.0%)
-  medium     39/39  (100.0%)
+  medium     36/39  (92.3%)
   low        15/15  (100.0%)
 
-  Checks: 55 pass, 0 fail, 0 warn, 0 skip
+  Checks: 54 pass, 1 fail, 0 warn, 0 skip
+
+========================================================================
+ FAILURES TO FIX (by severity)
+========================================================================
+
+  [MEDIUM]
+    - git: Git working tree clean
+      1 pending changes
 
 ========================================================================
  KNOWN LIMITATIONS (accepted, not scored)
@@ -166,8 +175,8 @@ Reports saved:
 
 
 --- STDERR ---
-{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-08T17:28:02.558704Z"}
-{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-08T17:28:02.558704Z"}
-{"event": "Config loaded", "level": "info", "timestamp": "2026-12-08T17:28:02.574323Z"}
-{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-08T17:28:02.574323Z"}
-{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-08T17:28:02.574323Z"}
+{"status": "disabled", "deleted": 0, "event": "fallback_cleanup", "level": "info", "timestamp": "2026-12-15T08:26:05.743455Z"}
+{"event": "sunnyware initializing", "level": "info", "timestamp": "2026-12-15T08:26:05.743455Z"}
+{"event": "Config loaded", "level": "info", "timestamp": "2026-12-15T08:26:05.759081Z"}
+{"event": "scheduler_disabled_to_save_api_quota", "level": "info", "timestamp": "2026-12-15T08:26:05.759081Z"}
+{"event": "sunnyware ready", "level": "info", "timestamp": "2026-12-15T08:26:05.759081Z"}
