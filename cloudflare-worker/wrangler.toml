@@ -1,0 +1,8 @@
+name = "calm-block-fa91"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+routes = [
+  { pattern = "sunnyware.app", custom_domain = true },
+  { pattern = "www.sunnyware.app", custom_domain = true }
+]
