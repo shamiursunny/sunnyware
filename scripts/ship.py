@@ -186,6 +186,59 @@ def update_security_md(version):
     print(f"✅ Updated SECURITY.md to v{version}")
 
 
+
+
+def run_cloudflare_worker():
+    """Deploy the Cloudflare Worker and re-assert custom domain bindings.
+    Never fails the ship - only warns if CF is unreachable."""
+    import os as _os
+    import sys as _sys
+    import subprocess as _sp
+
+    if (_os.getenv("SUNNYWARE_SKIP_CF", "") or "").lower() in ("1", "true", "yes"):
+        print("  [SKIP] SUNNYWARE_SKIP_CF is set")
+        return True
+
+    script = _os.path.join("scripts", "setup_cloudflare_worker.py")
+    if not _os.path.exists(script):
+        print(f"  [SKIP] {script} not found")
+        return True
+
+    print("\n" + "=" * 70)
+    print("  > Cloudflare Worker (calm-block-fa91)")
+    print("=" * 70)
+
+    try:
+        try:
+            _cwd = REPO
+        except NameError:
+            _cwd = _os.getcwd()
+
+        proc = _sp.run(
+            [_sys.executable, script],
+            cwd=_cwd,
+            capture_output=True,
+            text=True,
+            timeout=600,
+            input="y\n",
+            encoding="utf-8",
+            errors="replace",
+        )
+        for line in (proc.stdout or "").splitlines()[-12:]:
+            print("  " + line)
+        if proc.returncode == 0:
+            print("  [OK] Worker deployed; custom domains re-bound")
+            return True
+        print("  [WARN] Cloudflare deploy returned non-zero (site may still be fine)")
+        for line in (proc.stderr or "").splitlines()[-5:]:
+            print("  [ERR] " + line)
+        return False
+    except Exception as e:
+        print(f"  [WARN] Cloudflare step skipped: {e}")
+        return False
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -328,6 +381,10 @@ This deployment is cryptographically anchored to the Bitcoin blockchain using Op
 
         ok, dur = run("Post-deploy security", [sys.executable, "scripts/security_post_deploy.py"])
         results.append(("post_deploy_security", "PASS" if ok else "WARN", dur, ""))
+
+
+    # --- Cloudflare Worker + custom domain bindings ---
+    run_cloudflare_worker()
 
     if args.verify_deploy:
         ok, dur = run("Verify deployed", [sys.executable, "scripts/verify_deployed.py",
