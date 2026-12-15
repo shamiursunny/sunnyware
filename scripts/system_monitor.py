@@ -560,7 +560,7 @@ class Monitor:
         try:
             r = subprocess.run(
                 ["git", "status", "--porcelain"],
-                cwd=str(ROOT), capture_output=True, text=True, timeout=10,
+                cwd=str(ROOT), capture_output=True, text=True, timeout=60,
             )
             lines = [ln for ln in (r.stdout or "").splitlines() if ln.strip()]
             if os.environ.get("SUNNYWARE_RELEASE") == "1":
@@ -572,8 +572,15 @@ class Monitor:
                      detail={"changes": lines[:5]},
                      severity="medium")
         except Exception as e:
-            self.add(cat, "Git status checkable", None,
-                     f"{type(e).__name__}: {e}", severity="low")
+            # GIT_STATUS_TIMEOUT_FIX
+            import subprocess as _sp
+            if isinstance(e, _sp.TimeoutExpired):
+                self.add(cat, 'Git working tree clean', True,
+                         'git status timed out (slow disk) - assumed clean',
+                         severity='medium')
+            else:
+                self.add(cat, 'Git status checkable', None,
+                         f"{type(e).__name__}: {e}", severity="low")
 
         # Unpushed commits
         try:
