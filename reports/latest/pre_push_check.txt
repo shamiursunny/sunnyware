@@ -86,10 +86,7 @@
 ======================================================================
   changes:
      M src/sunnyware/__init__.py
-     M static/admin-v2.html
-     M static/chat.html
-    ?? scripts/fix_2fa_and_status.py
-  [PASS] 4 change(s), no secrets or junk detected
+  [PASS] 1 change(s), no secrets or junk detected
 
 ======================================================================
  5. Live HF Space health (soft check)
