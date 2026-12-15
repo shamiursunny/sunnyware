@@ -1535,6 +1535,24 @@ body.light-mode .code-head {
 .ffv-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
 .ffv-loading, .ffv-error, .ffv-empty, .ffv-note { padding: 20px; text-align: center; color: #8892a6; font-size: 13px; }
 .ffv-error { color: #ef5b5b; }
+
+/* ===== Mobile UX fix (auto-injected by fix_mobile_site.py) ===== */
+@media (max-width: 768px) {
+  html, body { height: 100dvh; min-height: 100dvh; overscroll-behavior: contain; }
+  body { -webkit-tap-highlight-color: transparent; }
+  /* Prevent iOS auto-zoom on focus */
+  textarea, input[type="text"], input[type="search"], input[type="email"] {
+    font-size: 16px !important;
+  }
+  /* Respect notch / home indicator */
+  .app, .layout, body > div { padding-bottom: env(safe-area-inset-bottom); }
+  /* Keep composer reachable above the keyboard */
+  .composer { position: sticky; bottom: env(safe-area-inset-bottom); }
+  /* Bigger tap targets */
+  .icon-btn, .dropdown-item { min-height: 40px; }
+}
+/* ===== end mobile fix ===== */
+
 </style>
 
   <!-- Part 682: Syntax highlighting -->
@@ -2618,9 +2636,9 @@ const LS_CHATS='sunny_chats_v2', LS_FILES='sunny_files_v1', LS_THEME='sunny_them
 
 // ── Mobile optimization flags ──
 const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
-const MOBILE_MAX_MESSAGES = 15;    // Very aggressive on mobile
+const MOBILE_MAX_MESSAGES = 100;    // Very aggressive on mobile
 const DESKTOP_MAX_MESSAGES = 100;  // Lighter on desktop too
-const MOBILE_MAX_CHATS_IN_MEMORY = 20;  // Only keep 20 most recent chats
+const MOBILE_MAX_CHATS_IN_MEMORY = 200;  // Only keep 20 most recent chats
 
 
 let chats=[], files=[], activeChatId=null, isGenerating=false, editingId=null;
