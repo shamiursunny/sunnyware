@@ -269,15 +269,22 @@ def _issue_session(user: str) -> dict:
 def verify_session(user: str, token: str) -> bool:
     if not token:
         return False
+    # Try short-lived session token first
     sessions = _load(SESSIONS_FILE)
     entry = sessions.get(_hash(token))
-    if not entry:
-        return False
-    if entry.get("user") != _norm_user(user):
-        return False
-    if entry.get("expires", 0) < time.time():
-        return False
-    return True
+    if entry:
+        if entry.get("user") != _norm_user(user):
+            pass  # wrong user -> fall through to trusted-device check
+        elif entry.get("expires", 0) >= time.time():
+            return True
+        # expired / mismatched -> fall through
+    # Fallback: accept 30-day trusted-device token
+    try:
+        if verify_trusted_device(user, token):
+            return True
+    except Exception:
+        pass
+    return False
 
 
 # ─── TRUSTED DEVICES ───

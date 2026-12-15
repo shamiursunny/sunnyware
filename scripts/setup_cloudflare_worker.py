@@ -13,6 +13,13 @@ PUBLIC_HOST_WWW = "www.sunnyware.app"
 
 WORKER_JS = r'''export default {
   async fetch(request, env, ctx) {
+    // Canonical domain redirect: www -> apex
+    const _reqUrl = new URL(request.url);
+    if (_reqUrl.hostname === "www.sunnyware.app") {
+      _reqUrl.hostname = "sunnyware.app";
+      return Response.redirect(_reqUrl.toString(), 301);
+    }
+
     const TARGET_HOST = "shamiur-sunnyware.hf.space";
     const PUBLIC_HOST = "sunnyware.app";
 
