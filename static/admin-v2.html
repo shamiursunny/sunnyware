@@ -5431,5 +5431,44 @@ function showEmailLogin() {
   </div>
 </div>
 
+
+<script>
+/* --- 2FA + status-header fix injected by fix_2fa_and_status.py --- */
+(function () {
+  const origFetch = window.fetch;
+  window.fetch = async function (input, init) {
+    let url = '';
+    if (typeof input === 'string') url = input;
+    else if (input && input.url) url = input.url;
+
+    init = init || {};
+    if (url.includes('/api/')) {
+      const headers = new Headers(init.headers || {});
+      const sess = localStorage.getItem('sunnyware_2fa_session');
+      if (sess && !headers.has('X-2FA-Session')) {
+        headers.set('X-2FA-Session', sess);
+      }
+      init.headers = headers;
+    }
+
+    const res = await origFetch(input, init);
+
+    // When 2FA login succeeds, store the 30-day trusted token if returned.
+    if (url.includes('/api/2fa/verify-login') && res.ok) {
+      try {
+        const clone = res.clone();
+        const data = await clone.json();
+        if (data && data.trusted_token) {
+          localStorage.setItem('sunnyware_2fa_session', data.trusted_token);
+        } else if (data && data.session_token) {
+          localStorage.setItem('sunnyware_2fa_session', data.session_token);
+        }
+      } catch (e) {}
+    }
+    return res;
+  };
+})();
+</script>
+
 </body>
 </html>
