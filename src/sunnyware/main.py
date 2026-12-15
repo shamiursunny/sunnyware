@@ -242,13 +242,16 @@ app.include_router(rag_routes.router)
 from fastapi.staticfiles import StaticFiles as _StaticFiles
 _STATIC_DIR = Path(__file__).parent.parent.parent / "static"
 
-@app.middleware("http")
-async def mobile_redirect_middleware(request: Request, call_next):
-    if request.url.path == "/" and request.headers.get("user-agent"):
-        ua = request.headers.get("user-agent").lower()
-        if "mobile" in ua or "android" in ua or "iphone" in ua:
-            return RedirectResponse(url="/app/")
-    return await call_next(request)
+# mobile_redirect_middleware removed (2026-12-15)
+# /ui is now fully mobile-ready; this middleware only affected GET / and
+# was redundant after the mobile.html -> /ui redirect was put in place.
+# @app.middleware("http")
+# async def mobile_redirect_middleware(request: Request, call_next):
+#     if request.url.path == "/" and request.headers.get("user-agent"):
+#         ua = request.headers.get("user-agent").lower()
+#         if "mobile" in ua or "android" in ua or "iphone" in ua:
+#             return RedirectResponse(url="/app/")
+#     return await call_next(request)
 
 if _STATIC_DIR.is_dir():
     app.mount("/static", _StaticFiles(directory=str(_STATIC_DIR)), name="static")
