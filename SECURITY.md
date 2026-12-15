@@ -117,5 +117,5 @@ Security checks:
 
 ---
 
-*Last updated: 2026-12-15 - v1.172.0*
+*Last updated: 2026-12-15 - v1.173.0*
 
