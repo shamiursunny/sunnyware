@@ -1625,9 +1625,13 @@ document.addEventListener('DOMContentLoaded', () => {
 (function() {
   var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
   var bypass = window.location.search.indexOf('desktop=1') !== -1 || localStorage.getItem('sunnyforce_desktop') === '1';
-  if (isMobile && !bypass && !window.location.pathname.includes('/mobile')) {
+  // --- Removed by fix_mobile_loop.py ---
+  // Previously redirected mobile users to /static/mobile.html, which
+  // now redirects back to /ui (loop). /ui is fully mobile-ready, so
+  // we keep mobile users here.
+  /* if (isMobile && !bypass && !window.location.pathname.includes('/mobile')) {
     window.location.replace('/static/mobile.html');
-  }
+  } */
 })();
 </script>
 
