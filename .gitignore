@@ -110,3 +110,6 @@ reports/latest/*
 !reports/latest/**/*.sha256
 # Blockchain trust chain — must be committed (source of truth)
 frontend/node_modules/
+
+# Wrangler local cache (contains Cloudflare account metadata)
+**/.wrangler/
