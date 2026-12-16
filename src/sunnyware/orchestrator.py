@@ -859,6 +859,11 @@ The SEC EDGAR API returned a temporary error (HTTP 500). This is usually transie
 
     # 5. Web search (v1.3.0)
     if tool_name == "web_search":
+        # Current shape from WebSearchTool: {"result": "<markdown string>"}
+        _ws_str = tool_result.get("result") if isinstance(tool_result, dict) else None
+        if isinstance(_ws_str, str) and _ws_str.strip():
+            return _ws_str  # already markdown — emit verbatim
+
         results = tool_result.get("results", [])
         if not results:
             return "**No search results**"
