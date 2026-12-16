@@ -1267,7 +1267,9 @@ def keyword_route(prompt: str) -> Optional[dict]:
 
     # --- web_search (must say "search the web" or "search for" or "google") ---
     search_keywords = ["search the web", "search the internet", "search for",
-                       "google", "find information about", "look up"]
+                       "google", "find information about", "look up",
+                       "search who", "search what", "search where", "search when",
+                       "search why", "search how", "search about"]
     if any(kw in p for kw in search_keywords):
         # Extract query — remove the trigger phrase
         query = prompt

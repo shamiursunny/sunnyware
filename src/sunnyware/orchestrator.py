@@ -1393,7 +1393,21 @@ async def _call_tool(tool, args_dict: dict):
         # Style A: single param named 'args' or 'kwargs'
         if len(params) == 1 and params[0] in ('args', 'kwargs'):
             return await tool.run(args_dict)
-        # Style B: keyword args
+        # Style B: keyword args — filter out unexpected kwargs so an
+        # LLM-hallucinated arg (e.g. 'description') can't cause TypeError.
+        _has_var_kw = any(
+            p.kind == _inspect.Parameter.VAR_KEYWORD
+            for p in sig.parameters.values()
+        )
+        if not _has_var_kw:
+            _allowed = set(params)
+            _dropped = [k for k in args_dict.keys() if k not in _allowed]
+            if _dropped:
+                try:
+                    print(f"[_call_tool] {getattr(tool, 'name', '?')}: dropped unexpected kwargs {_dropped}", flush=True)
+                except Exception:
+                    pass
+            args_dict = {k: v for k, v in args_dict.items() if k in _allowed}
         return await tool.run(**args_dict)
     except Exception as e:
         return {"error": f"{type(e).__name__}: {e}"}
