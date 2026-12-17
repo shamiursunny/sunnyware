@@ -97,6 +97,36 @@ def run(cmd, cwd=None):
     return subprocess.run(cmd, cwd=cwd)
 
 
+def _verify_domains():
+    """End-to-end HTTP check after deploy: confirm both custom domains
+    respond. Catches silent binding failures (Worker missing, routes stolen
+    by another Worker, DNS gone)."""
+    import urllib.request as _ur
+    import urllib.error as _ue
+    import time as _time
+
+    _time.sleep(2)  # brief propagation delay after wrangler deploy
+    for _url in (f"https://{PUBLIC_HOST}/", f"https://{PUBLIC_HOST_WWW}/"):
+        try:
+            _req = _ur.Request(
+                _url, method="HEAD",
+                headers={"User-Agent": "sunnyware-deploy-verify/1.0"},
+            )
+            with _ur.urlopen(_req, timeout=10) as _r:
+                _code = _r.getcode()
+            print(f"  [OK] {_url} -> HTTP {_code}")
+        except _ue.HTTPError as _e:
+            if _e.code < 500:
+                print(f"  [OK] {_url} -> HTTP {_e.code}")
+            else:
+                print(f"  [WARN] {_url} -> HTTP {_e.code}")
+                print("         custom domain attached, but Worker/backend errored")
+        except Exception as _e:
+            print(f"  [WARN] {_url} -> {type(_e).__name__}: {_e}")
+            print("         custom domain may NOT be attached — check")
+            print("         Cloudflare dashboard -> Worker -> Triggers")
+
+
 def main():
     print("Setting up persistent Cloudflare Worker deployment...\n")
 
@@ -135,6 +165,12 @@ def main():
     if deploy.returncode != 0:
         print("\nDeploy failed — see output above.")
         sys.exit(1)
+
+    # VERIFY_DOMAINS_AFTER_DEPLOY — end-to-end HTTP check
+    try:
+        _verify_domains()
+    except Exception as _e:
+        print(f"  [WARN] domain verification skipped: {_e}")
 
     print("\nDeployment complete.")
     print(f"   Worker : {WORKER_NAME}")
