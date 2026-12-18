@@ -1187,6 +1187,14 @@ MCP (Claude Desktop): see docs/mcp.md
 ## License
 
 AGPL-3.0-only (c) 2026 Shamiur Rashid Sunny -- https://shamiur.com
+### Compliance & AI Governance
+
+- [COMPLIANCE.md](COMPLIANCE.md) — regulatory applicability matrix (EU AI Act, GDPR, CRA, NIS2, DORA, PLD, Data Act, EAA, US/international)
+- [AI Governance](docs/compliance/AI_GOVERNANCE.md) — ISO/IEC 42001 + EU AI Act mapping
+- [Privacy](docs/compliance/PRIVACY_AND_DATA_GOVERNANCE.md) · [Cyber/CRA/NIS2/DORA](docs/compliance/CYBERSECURITY_CRA_NIS2_DORA.md) · [Accessibility](docs/compliance/ACCESSIBILITY.md)
+- Live status: https://sunnyware.app/api/compliance/status · AI disclosure: https://sunnyware.app/api/compliance/ai-disclosure
+- Security: https://sunnyware.app/.well-known/security.txt
+
 ### ⛓️ Verifiable Blockchain Integrity
 This deployment is cryptographically anchored to the Bitcoin blockchain using OpenTimestamps.
 *   **Original Snapshot File:** [Download ots_snapshot.txt](proofs/ots_snapshot.txt)

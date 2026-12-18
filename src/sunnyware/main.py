@@ -473,7 +473,7 @@ class _MetricsMiddleware:
     async def __call__(self, scope, receive, send):
         if scope["type"] == "http":
             _path = scope.get("path", "")
-            if _path.startswith("/api/auth/sso") or _path.startswith("/static/mobile.html"):
+            if _path.startswith("/api/auth/sso") or _path.startswith("/api/compliance") or _path.startswith("/static/mobile.html"):
                 return await self.app(scope, receive, send)
         if scope["type"] == "http" and scope.get("path", "").startswith("/api/auth/sso"):
             return await self.app(scope, receive, send)
@@ -565,7 +565,7 @@ class _MetricsMiddleware:
             # Part 134c: auth gate (only when SUNNYWARE_API_KEYS is set).
             
             
-            if path.startswith("/api/auth/sso") or path.startswith("/static/mobile.html"):
+            if path.startswith("/api/auth/sso") or path.startswith("/api/compliance") or path.startswith("/static/mobile.html"):
             
                 return await call_next(request)
             
@@ -624,7 +624,7 @@ class _MetricsMiddleware:
 
             
             
-            if path.startswith("/api/auth/sso") or path.startswith("/static/mobile.html"):
+            if path.startswith("/api/auth/sso") or path.startswith("/api/compliance") or path.startswith("/static/mobile.html"):
             
                 return await call_next(request)
             
