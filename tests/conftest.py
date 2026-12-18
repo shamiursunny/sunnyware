@@ -19,7 +19,7 @@ from unittest.mock import MagicMock
 # but are not strictly needed to run the unit tests.
 try:
     import llama_cpp
-except ImportError:
+except (ImportError, RuntimeError, OSError):
     sys.modules['llama_cpp'] = MagicMock()
     sys.modules['llama_cpp.llama'] = MagicMock()
     sys.modules['llama_cpp.llama_cpp'] = MagicMock()
