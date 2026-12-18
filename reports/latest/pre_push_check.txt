@@ -6,8 +6,8 @@
 ======================================================================
  1. Python syntax check
 ======================================================================
-  scanning 258 files...
-  [PASS] all 258 Python files parse cleanly
+  scanning 259 files...
+  [PASS] all 259 Python files parse cleanly
 
 ======================================================================
  2. Served HTML / JS sanity check
