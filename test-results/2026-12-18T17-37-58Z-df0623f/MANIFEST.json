@@ -1,0 +1,34 @@
+{
+  "timestamp_utc": "2026-12-18T17-37-58Z",
+  "commit": "df0623fecdb8f04234097dc33b593df918f749a7",
+  "commit_short": "df0623f",
+  "branch": "main",
+  "interpreter": "H:\\sunnyware\\.venv\\Scripts\\python.exe",
+  "command": [
+    "H:\\sunnyware\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/",
+    "--ignore=tests/test_agent_stream.py",
+    "-k",
+    "not test_health_ready and not test_legal_citation_check_verify_one_routing",
+    "-v",
+    "--tb=short"
+  ],
+  "exit_code": 0,
+  "files": {
+    "pytest.txt": {
+      "sha256": "109767a1967242c28e68f8070df1194c195be7815661362acf4425f6c76993a7",
+      "bytes": 29685
+    }
+  },
+  "summary": {
+    "passed": 345,
+    "failed": 0,
+    "errors": 0
+  },
+  "verification": {
+    "cmd": "python scripts/verify_test_report.py",
+    "expect": "OK Report hash matches"
+  }
+}

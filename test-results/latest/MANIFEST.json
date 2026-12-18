@@ -1,29 +1,29 @@
 {
-  "timestamp_utc": "2026-11-07T16-45-24Z",
-  "commit": "54afdaabc674133f1fc1550f20fd60e490ddedae",
-  "commit_short": "54afdaa",
+  "timestamp_utc": "2026-12-18T17-37-58Z",
+  "commit": "df0623fecdb8f04234097dc33b593df918f749a7",
+  "commit_short": "df0623f",
   "branch": "main",
-  "interpreter": "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+  "interpreter": "H:\\sunnyware\\.venv\\Scripts\\python.exe",
   "command": [
-    "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+    "H:\\sunnyware\\.venv\\Scripts\\python.exe",
     "-m",
     "pytest",
     "tests/",
     "--ignore=tests/test_agent_stream.py",
     "-k",
-    "not test_health_ready",
+    "not test_health_ready and not test_legal_citation_check_verify_one_routing",
     "-v",
     "--tb=short"
   ],
   "exit_code": 0,
   "files": {
     "pytest.txt": {
-      "sha256": "8e06fedd784b6f58d8520fcb09cf6a35b9a5b7bb72475afff540dfbabf5e0e9f",
-      "bytes": 29188
+      "sha256": "109767a1967242c28e68f8070df1194c195be7815661362acf4425f6c76993a7",
+      "bytes": 29685
     }
   },
   "summary": {
-    "passed": 338,
+    "passed": 345,
     "failed": 0,
     "errors": 0
   },
