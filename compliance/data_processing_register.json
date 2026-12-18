@@ -1,0 +1,76 @@
+{
+  "schema": "sunnyware.dpr.v1",
+  "updated_at": "2026-12-18",
+  "activities": [
+    {
+      "id": "P-01",
+      "activity": "Account & authentication",
+      "data": "email, user ID, API key, 2FA",
+      "purpose": "Provide account, security",
+      "lawful_basis": "Contract / legitimate interest",
+      "recipients": "Hugging Face, Cloudflare",
+      "retention": "Account lifetime + legal",
+      "transfers": "EU/US"
+    },
+    {
+      "id": "P-02",
+      "activity": "Chat / AI inference",
+      "data": "prompts, messages, tool calls, outputs",
+      "purpose": "Provide AI assistant",
+      "lawful_basis": "Contract / legitimate interest",
+      "recipients": "LLM providers, Hugging Face",
+      "retention": "User-controlled + logs 365d",
+      "transfers": "Global"
+    },
+    {
+      "id": "P-03",
+      "activity": "Files / RAG",
+      "data": "uploaded documents, chunks, embeddings",
+      "purpose": "Document Q&A",
+      "lawful_basis": "Contract",
+      "recipients": "Hugging Face",
+      "retention": "Until user deletes",
+      "transfers": "EU/US"
+    },
+    {
+      "id": "P-04",
+      "activity": "Billing",
+      "data": "org, plan, invoice, Paddle IDs",
+      "purpose": "Payments",
+      "lawful_basis": "Contract / legal",
+      "recipients": "Paddle",
+      "retention": "7 years",
+      "transfers": "EU/US"
+    },
+    {
+      "id": "P-05",
+      "activity": "Security & audit",
+      "data": "IP, UA, request IDs, audit chain",
+      "purpose": "Security, compliance",
+      "lawful_basis": "Legitimate interest / legal",
+      "recipients": "Hugging Face, Cloudflare",
+      "retention": "365 days",
+      "transfers": "EU/US"
+    },
+    {
+      "id": "P-06",
+      "activity": "Telemetry/metrics",
+      "data": "usage counters, latency, errors",
+      "purpose": "Improve service",
+      "lawful_basis": "Legitimate interest",
+      "recipients": "Internal",
+      "retention": "Aggregated / short",
+      "transfers": "N/A"
+    },
+    {
+      "id": "P-07",
+      "activity": "Local model inference",
+      "data": "prompts",
+      "purpose": "Offline inference",
+      "lawful_basis": "Contract",
+      "recipients": "None (in-space)",
+      "retention": "Ephemeral",
+      "transfers": "None"
+    }
+  ]
+}

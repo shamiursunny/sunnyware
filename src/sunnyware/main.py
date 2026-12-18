@@ -821,6 +821,29 @@ except Exception as _e:
     except Exception:
         pass
 
+
+
+# --- Compliance routes and AI transparency headers ---
+try:
+    from .routes import compliance as _compliance_routes
+    app.include_router(_compliance_routes.router)
+except Exception as _e:
+    print(f"[compliance] route load skipped: {type(_e).__name__}: {_e}")
+
+try:
+    @app.middleware("http")
+    async def _ai_transparency_headers(request, call_next):
+        response = await call_next(request)
+        p = request.url.path
+        if p.startswith("/api/agent") or p.startswith("/api/chat") or p.startswith("/api/compliance"):
+            response.headers["X-AI-Generated"] = "true"
+            response.headers["X-AI-System"] = "Sunnyware"
+            response.headers["X-AI-Transparency"] = "https://sunnyware.app/api/compliance/transparency"
+        return response
+except Exception as _e:
+    print(f"[compliance] middleware skipped: {type(_e).__name__}: {_e}")
+
+
 if __name__ == "__main__":
     uvicorn.run(app, host="127.0.0.1", port=int(os.getenv("PORT", "7860")))
 

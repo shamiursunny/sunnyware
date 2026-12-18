@@ -1,0 +1,96 @@
+{
+  "schema": "sunnyware.subprocessors.v1",
+  "updated_at": "2026-12-18",
+  "subprocessors": [
+    {
+      "name": "Hugging Face",
+      "purpose": "Application hosting / Space",
+      "region": "EU/US",
+      "notes": "Primary hosting"
+    },
+    {
+      "name": "Cloudflare",
+      "purpose": "DNS, CDN, WAF, Worker proxy",
+      "region": "Global",
+      "notes": "Custom domain routing"
+    },
+    {
+      "name": "Paddle",
+      "purpose": "Payments and subscriptions",
+      "region": "EU/US",
+      "notes": "Card data handled by Paddle"
+    },
+    {
+      "name": "GitHub",
+      "purpose": "Source hosting, CI",
+      "region": "US",
+      "notes": "Repository and Actions"
+    },
+    {
+      "name": "SonarCloud",
+      "purpose": "Static code analysis",
+      "region": "EU",
+      "notes": "Code metadata"
+    },
+    {
+      "name": "OpenTimestamps",
+      "purpose": "Blockchain timestamp anchoring",
+      "region": "Global",
+      "notes": "Hashes only"
+    },
+    {
+      "name": "Groq",
+      "purpose": "LLM inference",
+      "region": "US",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "Google Gemini",
+      "purpose": "LLM inference",
+      "region": "Global",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "OpenRouter",
+      "purpose": "LLM routing",
+      "region": "US",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "Hugging Face Inference",
+      "purpose": "LLM inference",
+      "region": "Global",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "Cerebras",
+      "purpose": "LLM inference",
+      "region": "US",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "SambaNova",
+      "purpose": "LLM inference",
+      "region": "US",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "Pollinations",
+      "purpose": "Image generation",
+      "region": "Global",
+      "notes": "Prompt processing"
+    },
+    {
+      "name": "Resend",
+      "purpose": "Transactional email",
+      "region": "US",
+      "notes": "If configured"
+    },
+    {
+      "name": "Slack",
+      "purpose": "Notifications/integration",
+      "region": "US",
+      "notes": "If configured"
+    }
+  ]
+}

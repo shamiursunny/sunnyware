@@ -83,7 +83,7 @@ REPORTS = REPO / "reports" / "latest"
 
 CRITICAL = {
     "bump_version", "pre_push_check", "security_pre_deploy",
-    "verify_hashes", "commit_and_tag", "push_remotes",
+    "verify_hashes", "commit_and_tag", "push_remotes", "compliance_check",
 }
 
 
@@ -286,6 +286,9 @@ def main():
     # Blockchain hash ladder verification (enterprise trust chain)
     ok, dur = run("Verify chain", [sys.executable, "scripts/verify_chain.py"])
     results.append(("verify_chain", "PASS" if ok else "FAIL", dur, "" if ok else "see above"))
+
+    ok, dur = run("Compliance check", [sys.executable, "scripts/compliance_check.py"])
+    results.append(("compliance_check", "PASS" if ok else "FAIL", dur, "" if ok else "see above"))
 
     critical_fail = [n for n, s, _, _ in results
                      if s == "FAIL" and n.strip() in CRITICAL]

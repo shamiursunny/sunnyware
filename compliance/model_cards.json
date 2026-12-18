@@ -1,0 +1,35 @@
+{
+  "schema": "sunnyware.model_cards.v1",
+  "updated_at": "2026-12-18",
+  "models": [
+    {
+      "id": "local-qwen2.5-0.5b",
+      "type": "local",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "provider": "local llama.cpp",
+      "purpose": "local fallback inference",
+      "limitations": "small model; limited reasoning; verify outputs",
+      "training_data": "not trained by Sunnyware",
+      "license": "upstream model license; verify"
+    },
+    {
+      "id": "third-party-llms",
+      "type": "api",
+      "providers": [
+        "groq",
+        "gemini",
+        "openrouter",
+        "huggingface",
+        "cerebras",
+        "sambanova",
+        "wusrouter",
+        "orcarouter",
+        "pollinations"
+      ],
+      "purpose": "primary LLM inference",
+      "limitations": "provider-dependent; terms and data handling vary",
+      "training_data": "not trained by Sunnyware",
+      "license": "provider terms"
+    }
+  ]
+}

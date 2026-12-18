@@ -1,0 +1,66 @@
+{
+  "schema": "sunnyware.ai_inventory.v1",
+  "updated_at": "2026-12-18",
+  "systems": [
+    {
+      "id": "sunnyware-agent",
+      "name": "Sunnyware AI Agent",
+      "role": "provider",
+      "description": "Multi-tool AI assistant with chat, RAG, sandboxed code, and workflow tools.",
+      "risk_classification": "limited-risk",
+      "annex_iii_high_risk": false,
+      "transparency_measures": [
+        "UI AI interaction notice",
+        "X-AI-Generated response header",
+        "AI transparency endpoint",
+        "AI content provenance roadmap"
+      ],
+      "human_oversight": "Users can edit, stop, escalate; HITL/approval config available.",
+      "model_providers": [
+        "groq",
+        "pollinations",
+        "gemini",
+        "openrouter",
+        "huggingface",
+        "cerebras",
+        "sambanova",
+        "wusrouter",
+        "orcarouter",
+        "local"
+      ],
+      "deployment": "Hugging Face Spaces + Cloudflare Worker",
+      "data_categories": [
+        "chat messages",
+        "uploaded files",
+        "tool outputs",
+        "telemetry"
+      ]
+    },
+    {
+      "id": "sunnyware-rag",
+      "name": "Sunnyware RAG",
+      "role": "provider",
+      "description": "Retrieval-augmented generation over user documents.",
+      "risk_classification": "limited-risk",
+      "annex_iii_high_risk": false,
+      "transparency_measures": [
+        "RAG document provenance",
+        "retrieval logs"
+      ],
+      "human_oversight": "User reviews retrieved content and answers."
+    },
+    {
+      "id": "sunnyware-evals",
+      "name": "Sunnyware Evals",
+      "role": "provider",
+      "description": "Quality evaluation suite for agent outputs.",
+      "risk_classification": "minimal-risk",
+      "annex_iii_high_risk": false,
+      "transparency_measures": [
+        "eval reports",
+        "compliance_check"
+      ],
+      "human_oversight": "Human review of eval results."
+    }
+  ]
+}

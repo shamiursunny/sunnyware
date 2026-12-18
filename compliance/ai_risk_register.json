@@ -1,0 +1,102 @@
+{
+  "schema": "sunnyware.ai_risk_register.v1",
+  "updated_at": "2026-12-18",
+  "risks": [
+    {
+      "id": "R-01",
+      "risk": "Hallucination / inaccurate output",
+      "likelihood": "high",
+      "impact": "high",
+      "mitigation": "Disclaimers, human verification, eval suite, citations",
+      "owner": "AI Governance"
+    },
+    {
+      "id": "R-02",
+      "risk": "Prompt injection / tool misuse",
+      "likelihood": "high",
+      "impact": "high",
+      "mitigation": "Sandbox, AST validation, allowlists, HITL, logging",
+      "owner": "Security"
+    },
+    {
+      "id": "R-03",
+      "risk": "Sensitive data leakage via prompts/logs",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Tenant isolation, retention, access control, redaction",
+      "owner": "Privacy"
+    },
+    {
+      "id": "R-04",
+      "risk": "Third-party model outage/change",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Multi-provider fallback, local model, model registry",
+      "owner": "Engineering"
+    },
+    {
+      "id": "R-05",
+      "risk": "Bias / discrimination",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Eval datasets, disclaimers, no high-risk decisions",
+      "owner": "AI Governance"
+    },
+    {
+      "id": "R-06",
+      "risk": "IP / copyright",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Provider terms, no training, content labels",
+      "owner": "Legal"
+    },
+    {
+      "id": "R-07",
+      "risk": "Supply-chain compromise",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "SBOM, pinning, CI checks, SonarCloud, OTS",
+      "owner": "Security"
+    },
+    {
+      "id": "R-08",
+      "risk": "Excessive agency",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Approval flows, HITL, rate limits, tool permissions",
+      "owner": "Engineering"
+    },
+    {
+      "id": "R-09",
+      "risk": "Availability / DoS",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Timeouts, circuit breakers, rate limits",
+      "owner": "Engineering"
+    },
+    {
+      "id": "R-10",
+      "risk": "Regulatory change",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Compliance owner, quarterly review",
+      "owner": "AI Governance"
+    },
+    {
+      "id": "R-11",
+      "risk": "Cross-border transfer",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "DPAs/SCCs, subprocessor register",
+      "owner": "Privacy"
+    },
+    {
+      "id": "R-12",
+      "risk": "Accessibility failure",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "WCAG target, statement, audit roadmap",
+      "owner": "Engineering"
+    }
+  ]
+}

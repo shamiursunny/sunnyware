@@ -1,0 +1,202 @@
+{
+  "schema": "sunnyware.control_matrix.v1",
+  "updated_at": "2026-12-18",
+  "controls": [
+    {
+      "id": "C-01",
+      "control": "AI policy & governance roles",
+      "laws": [
+        "ISO 42001",
+        "EU AI Act Art. 4/17"
+      ],
+      "evidence": [
+        "docs/compliance/AI_GOVERNANCE.md"
+      ]
+    },
+    {
+      "id": "C-02",
+      "control": "AI risk classification & register",
+      "laws": [
+        "EU AI Act Art. 6/Annex III",
+        "NIST MAP"
+      ],
+      "evidence": [
+        "compliance/ai_risk_register.json"
+      ]
+    },
+    {
+      "id": "C-03",
+      "control": "AI interaction notice",
+      "laws": [
+        "EU AI Act Art. 50(1)",
+        "Texas TRAIGA",
+        "Utah",
+        "Korea"
+      ],
+      "evidence": [
+        "static/chat.html",
+        "/api/compliance/ai-disclosure"
+      ]
+    },
+    {
+      "id": "C-04",
+      "control": "AI content marking",
+      "laws": [
+        "EU AI Act Art. 50(2)",
+        "California SB 942",
+        "China labeling"
+      ],
+      "evidence": [
+        "X-AI-Generated header",
+        "UI notice"
+      ]
+    },
+    {
+      "id": "C-05",
+      "control": "Human oversight",
+      "laws": [
+        "EU AI Act Art. 14",
+        "GDPR Art. 22"
+      ],
+      "evidence": [
+        "HITL config",
+        "docs"
+      ]
+    },
+    {
+      "id": "C-06",
+      "control": "AI literacy",
+      "laws": [
+        "EU AI Act Art. 4"
+      ],
+      "evidence": [
+        "docs/compliance/AI_LITERACY.md"
+      ]
+    },
+    {
+      "id": "C-07",
+      "control": "Data governance / DPIA",
+      "laws": [
+        "GDPR Art. 35",
+        "EU AI Act Art. 10"
+      ],
+      "evidence": [
+        "docs/compliance/PRIVACY_AND_DATA_GOVERNANCE.md"
+      ]
+    },
+    {
+      "id": "C-08",
+      "control": "Technical documentation",
+      "laws": [
+        "EU AI Act Art. 11/Annex IV"
+      ],
+      "evidence": [
+        "docs/compliance/"
+      ]
+    },
+    {
+      "id": "C-09",
+      "control": "Logging / record-keeping",
+      "laws": [
+        "EU AI Act Art. 12"
+      ],
+      "evidence": [
+        "audit chain",
+        "chat audit"
+      ]
+    },
+    {
+      "id": "C-10",
+      "control": "Accuracy/robustness/cybersecurity",
+      "laws": [
+        "EU AI Act Art. 15",
+        "CRA"
+      ],
+      "evidence": [
+        "CI checks",
+        "security docs"
+      ]
+    },
+    {
+      "id": "C-11",
+      "control": "SBOM",
+      "laws": [
+        "CRA"
+      ],
+      "evidence": [
+        "compliance/sbom.cdx.json"
+      ]
+    },
+    {
+      "id": "C-12",
+      "control": "CVD / security.txt",
+      "laws": [
+        "CRA/NIS2"
+      ],
+      "evidence": [
+        "compliance/security.txt"
+      ]
+    },
+    {
+      "id": "C-13",
+      "control": "Incident response",
+      "laws": [
+        "CRA/NIS2/DORA/GDPR/AI Act"
+      ],
+      "evidence": [
+        "docs/compliance/CYBERSECURITY_CRA_NIS2_DORA.md"
+      ]
+    },
+    {
+      "id": "C-14",
+      "control": "Supply-chain security",
+      "laws": [
+        "NIS2/DORA/CRA"
+      ],
+      "evidence": [
+        "compliance/subprocessors.json"
+      ]
+    },
+    {
+      "id": "C-15",
+      "control": "Data subject rights",
+      "laws": [
+        "GDPR/CCPA"
+      ],
+      "evidence": [
+        "DSR process"
+      ]
+    },
+    {
+      "id": "C-16",
+      "control": "Accessibility",
+      "laws": [
+        "EAA"
+      ],
+      "evidence": [
+        "docs/compliance/ACCESSIBILITY.md"
+      ]
+    },
+    {
+      "id": "C-17",
+      "control": "Model/provider governance",
+      "laws": [
+        "EU AI Act GPAI"
+      ],
+      "evidence": [
+        "compliance/model_cards.json"
+      ]
+    },
+    {
+      "id": "C-18",
+      "control": "Post-market monitoring",
+      "laws": [
+        "EU AI Act Art. 72"
+      ],
+      "evidence": [
+        "compliance_check",
+        "evals"
+      ]
+    }
+  ]
+}
