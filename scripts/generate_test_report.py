@@ -18,6 +18,7 @@ import hashlib
 import datetime
 import shutil
 from pathlib import Path
+import tempfile
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = REPO_ROOT / "test-results"
