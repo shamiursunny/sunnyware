@@ -1,5 +1,5 @@
 """Compliance API: AI transparency, inventory, registers, security.txt."""
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 from pathlib import Path
 import json, datetime
@@ -106,12 +106,22 @@ async def ai_disclosure():
     }
 
 
-@router.get("/api/compliance/transparency", response_class=PlainTextResponse)
-async def transparency():
+@router.get("/api/compliance/transparency")
+async def transparency(request: Request):
+    from fastapi.responses import HTMLResponse
+
     p = ROOT / "COMPLIANCE.md"
-    if p.exists():
-        return p.read_text(encoding="utf-8")
-    return "Transparency report unavailable."
+    raw = p.read_text(encoding="utf-8") if p.exists() else "Transparency report unavailable."
+    accept = request.headers.get("accept", "").lower()
+    fmt = request.query_params.get("format", "").lower()
+
+    if "text/html" not in accept or fmt in {"md", "markdown", "txt"}:
+        return PlainTextResponse(raw, headers={"Vary": "Accept"})
+
+    return HTMLResponse(
+        render_compliance_page(raw),
+        headers={"Vary": "Accept", "Cache-Control": "public, max-age=300"},
+    )
 
 
 @router.get("/.well-known/security.txt", response_class=PlainTextResponse)
@@ -121,3 +131,44 @@ async def security_txt():
     if p.exists():
         return p.read_text(encoding="utf-8")
     return "Contact: mailto:shamiur@engineer.com\nPreferred-Languages: en\n"
+
+
+# --- Compliance page rendering ---
+_PAGE_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnyware — Compliance &amp; Regulatory Alignment</title>
+<style>
+  :root { --bg:#0b1120; --border:#263247; --text:#e5edf7; --muted:#93a4bb; --accent:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.65 system-ui,sans-serif; }
+  .page { max-width:1040px; margin:0 auto; padding:32px 20px 56px; }
+  .card { background:#111827; border:1px solid var(--border); border-radius:16px;
+          padding:clamp(18px,3vw,34px); }
+  .md h1,.md h2 { letter-spacing:-.02em; }
+  .md h2 { border-bottom:1px solid var(--border); padding-bottom:.45rem; }
+  .md table { width:100%; border-collapse:collapse; display:block; overflow-x:auto; }
+  .md th,.md td { padding:10px 12px; border:1px solid var(--border); text-align:left; }
+  .md th { background:#162033; }
+  .md code { background:#0f172a; border:1px solid #1f2d42; border-radius:5px; padding:.14em .38em; }
+</style>
+</head>
+<body>
+<main class="page">
+  <article class="card md">{{CONTENT}}</article>
+</main>
+</body>
+</html>"""
+
+
+def render_compliance_page(raw_markdown: str) -> str:
+    try:
+        import markdown
+        body = markdown.markdown(raw_markdown, extensions=["tables", "fenced_code"])
+    except Exception:
+        import html
+        body = "<pre>" + html.escape(raw_markdown) + "</pre>"
+    return _PAGE_TEMPLATE.replace("{{CONTENT}}", body)

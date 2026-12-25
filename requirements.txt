@@ -54,3 +54,4 @@ ta>=0.11.0
 tzdata==2026.2
 websockets>=10.4
 gradio>=6.19.0
+markdown
